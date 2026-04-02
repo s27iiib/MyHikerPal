@@ -25,7 +25,10 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="22"/>
                 </Border.StrokeShape>
-                <Label Text="👤" 
+
+                <Image Source="splash.svg" 
+                       HeightRequest="24" 
+                       WidthRequest="24" 
                        HorizontalOptions="Center" 
                        VerticalOptions="Center" />
             </Border>
