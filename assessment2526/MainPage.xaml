@@ -61,11 +61,60 @@
                     </Grid>
                 </Border>
 
-                <Label Text="Services Grid Coming Soon..." 
-                       HorizontalOptions="Center" 
-                       Style="{StaticResource SubTextStyle}" 
-                       Margin="0,20,0,0"/>
+                <Grid ColumnDefinitions="*,*" 
+                      RowDefinitions="120,120" 
+                      ColumnSpacing="16" 
+                      RowSpacing="16">
 
+                    <Border Grid.Row="0" Grid.Column="0" 
+                            BackgroundColor="{StaticResource RefCard}" 
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📍" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Maps" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1" 
+                            BackgroundColor="{StaticResource RefCard}" 
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📷" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Camera" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" 
+                            BackgroundColor="{StaticResource RefCard}" 
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📜" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="History" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" 
+                            BackgroundColor="{StaticResource RefAccent}" 
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="🚨" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="SOS" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
             </VerticalStackLayout>
         </ScrollView>
 
