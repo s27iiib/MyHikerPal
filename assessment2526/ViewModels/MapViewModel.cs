@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace assessment2526.ViewModels
 {
-    internal class BaseViewModel
+    internal class MapViewModel:BaseViewModel
     {
     }
 }

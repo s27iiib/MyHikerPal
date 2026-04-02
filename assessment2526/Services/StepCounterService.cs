@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace assessment2526.Services
 {
-    internal class AccelerometerServices
+    internal class StepCounterService
     {
     }
 }

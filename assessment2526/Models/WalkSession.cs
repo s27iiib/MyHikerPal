@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace assessment2526.Models
 {
-    internal class GeoPoint
+    internal class WalkSession
     {
     }
 }
