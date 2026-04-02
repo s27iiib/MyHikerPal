@@ -31,11 +31,43 @@
             </Border>
         </Grid>
 
-        <VerticalStackLayout Grid.Row="1" VerticalOptions="Center">
-            <Label Text="Content Loading..." 
-                   HorizontalOptions="Center" 
-                   Style="{StaticResource SubTextStyle}"/>
-        </VerticalStackLayout>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="24">
+
+                <Border BackgroundColor="{StaticResource RefCard}" 
+                        Padding="0" 
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24"/>
+                    </Border.StrokeShape>
+
+                    <Grid RowDefinitions="220, Auto">
+                        <Image Source="featured_placeholder.png" 
+                               Aspect="AspectFill" 
+                               Grid.Row="0" 
+                               HeightRequest="220">
+                            <Image.Clip>
+                                <RoundRectangleGeometry CornerRadius="24" Rect="0,0,500,220"/>
+                            </Image.Clip>
+                        </Image>
+
+                        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="5">
+                            <Label Text="Active Tracking" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" />
+                            <Label Text="Your journey is being mapped in real-time" 
+                                   Style="{StaticResource SubTextStyle}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Label Text="Services Grid Coming Soon..." 
+                       HorizontalOptions="Center" 
+                       Style="{StaticResource SubTextStyle}" 
+                       Margin="0,20,0,0"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
 
     </Grid>
 </ContentPage>
