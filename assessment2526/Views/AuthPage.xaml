@@ -6,42 +6,39 @@
              NavigationPage.HasNavigationBar="False">
 
     <ScrollView>
-        <VerticalStackLayout Spacing="30" Padding="40,60,40,40" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="25" Padding="40" VerticalOptions="Center">
 
             <Image Source="splash.svg" HeightRequest="100" WidthRequest="100" HorizontalOptions="Center" />
 
-            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
-                <Label Text="Discovery Hub" FontSize="32" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
-                <Label Text="Sign in to start your journey" TextColor="#999" HorizontalOptions="Center" />
+            <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                <Label Text="Welcome Back" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                <Label Text="Login to your hiker profile" TextColor="#999" HorizontalOptions="Center" />
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="15" Margin="0,20,0,0">
+            <VerticalStackLayout Spacing="12">
                 <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="12"/>
                     </Border.StrokeShape>
-                    <Entry x:Name="EmailEntry" Placeholder="Email Address" Keyboard="Email" PlaceholderColor="#666" TextColor="White"/>
+                    <Entry x:Name="LoginEmailEntry" Placeholder="Email Address" Keyboard="Email" PlaceholderColor="#666" TextColor="White"/>
                 </Border>
 
                 <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="12"/>
                     </Border.StrokeShape>
-                    <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" PlaceholderColor="#666" TextColor="White"/>
+                    <Entry x:Name="LoginPasswordEntry" Placeholder="Password" IsPassword="True" PlaceholderColor="#666" TextColor="White"/>
                 </Border>
             </VerticalStackLayout>
 
-            <Button x:Name="SubmitButton" Text="Login" BackgroundColor="{StaticResource RefAccent}" TextColor="Black" 
-                    FontAttributes="Bold" HeightRequest="55" CornerRadius="12" Clicked="OnSubmitClicked" />
+            <Button x:Name="LoginButton" Text="Login" BackgroundColor="{StaticResource RefAccent}" 
+                    TextColor="Black" FontAttributes="Bold" HeightRequest="55" CornerRadius="12" Clicked="OnLoginClicked" />
 
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
-                <Label Text="New here?" TextColor="#999" />
-                <Label Text="Create Account" TextColor="{StaticResource RefAccent}" FontAttributes="Bold">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnToggleModeClicked" />
-                    </Label.GestureRecognizers>
-                </Label>
-            </HorizontalStackLayout>
+            <Label Text="Don't have an account? Sign Up" HorizontalOptions="Center" TextColor="{StaticResource RefAccent}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSignUpTapped" />
+                </Label.GestureRecognizers>
+            </Label>
 
         </VerticalStackLayout>
     </ScrollView>
