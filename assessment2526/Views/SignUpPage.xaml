@@ -19,4 +19,33 @@
 
         </VerticalStackLayout>
     </ScrollView>
+    <VerticalStackLayout Spacing="12">
+        <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12"/>
+            </Border.StrokeShape>
+            <Entry x:Name="NameEntry" Placeholder="Full Name" PlaceholderColor="#666" TextColor="White"/>
+        </Border>
+
+        <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12"/>
+            </Border.StrokeShape>
+            <Entry x:Name="EmailEntry" Placeholder="Email Address" Keyboard="Email" PlaceholderColor="#666" TextColor="White"/>
+        </Border>
+
+        <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12"/>
+            </Border.StrokeShape>
+            <Entry x:Name="PasswordEntry" Placeholder="Create Password" IsPassword="True" PlaceholderColor="#666" TextColor="White"/>
+        </Border>
+
+        <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12"/>
+            </Border.StrokeShape>
+            <Entry x:Name="ConfirmPasswordEntry" Placeholder="Confirm Password" IsPassword="True" PlaceholderColor="#666" TextColor="White"/>
+        </Border>
+    </VerticalStackLayout>
 </ContentPage>
