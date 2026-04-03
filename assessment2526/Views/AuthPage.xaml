@@ -15,7 +15,33 @@
                 <Label Text="Sign in to start your journey" TextColor="#999" HorizontalOptions="Center" />
             </VerticalStackLayout>
 
-            <Label Text="Loading form..." HorizontalOptions="Center" TextColor="#333"/>
+            <VerticalStackLayout Spacing="15" Margin="0,20,0,0">
+                <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="EmailEntry" Placeholder="Email Address" Keyboard="Email" PlaceholderColor="#666" TextColor="White"/>
+                </Border>
+
+                <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" PlaceholderColor="#666" TextColor="White"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <Button x:Name="SubmitButton" Text="Login" BackgroundColor="{StaticResource RefAccent}" TextColor="Black" 
+                    FontAttributes="Bold" HeightRequest="55" CornerRadius="12" Clicked="OnSubmitClicked" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                <Label Text="New here?" TextColor="#999" />
+                <Label Text="Create Account" TextColor="{StaticResource RefAccent}" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnToggleModeClicked" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>
