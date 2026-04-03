@@ -43,4 +43,9 @@ public partial class SignUpPage : ContentPage
             await DisplayAlert("Sign Up Failed", ex.Message, "OK");
         }
     }
+    private async void OnLoginTapped(object sender, TappedEventArgs e)
+    {
+        // This simply sends the user back to the Login (AuthPage) screen
+        await Navigation.PopAsync();
+    }
 }
