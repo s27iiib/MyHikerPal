@@ -1,18 +1,18 @@
 ﻿namespace assessment2526;
 
-using assessment2526.Views;
-
 public partial class App : Application
 {
     public App()
     {
         InitializeComponent();
-
-        MainPage = new NavigationPage(new AuthPage());
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(MainPage);
+        // This sets the starting page to AuthPage (your Login screen)
+        // Wrapping it in a NavigationPage allows the "SignUp" button to work
+        var navigationPage = new NavigationPage(new Views.AuthPage());
+
+        return new Window(navigationPage);
     }
 }
