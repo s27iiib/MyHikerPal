@@ -5,14 +5,15 @@ namespace assessment2526.Services;
 
 public class AuthService
 {
+    // 1. Credentials
     private const string FirebaseApiKey = "AIzaSyB1U0Ap_aVl0vz-ukOCRHoc9lePwLUACjU";
     private const string FirebaseAuthDomain = "hiking-app-91304.firebaseapp.com";
 
     private readonly FirebaseAuthClient _client;
 
+    // 2. Constructor (The Setup)
     public AuthService()
     {
-        // We create the configuration for the messenger
         var config = new FirebaseAuthConfig
         {
             ApiKey = FirebaseApiKey,
@@ -23,24 +24,34 @@ public class AuthService
             }
         };
 
-        // Initialize the client
         _client = new FirebaseAuthClient(config);
     }
-    // This method sends the hiker's details to the Firebase cloud
+
+    // 3. SignUp Logic
     public async Task<User> SignUpWithEmailAsync(string email, string password, string displayName)
     {
         try
         {
-            // Create the user in Firebase
             var userCredential = await _client.CreateUserWithEmailAndPasswordAsync(email, password, displayName);
-
-            // Return the user object (contains the unique ID)
             return userCredential.User;
         }
         catch (Exception ex)
         {
-            // If the email is already taken or the password is too weak, this will catch it
             throw new Exception($"Registration failed: {ex.Message}");
+        }
+    }
+
+    // 4. Login Logic
+    public async Task<User> LoginWithEmailAsync(string email, string password)
+    {
+        try
+        {
+            var userCredential = await _client.SignInWithEmailAndPasswordAsync(email, password);
+            return userCredential.User;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Login failed: {ex.Message}");
         }
     }
 }
