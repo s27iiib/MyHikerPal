@@ -1,7 +1,14 @@
+using System;
+using Microsoft.Maui.Controls;
+using assessment2526.Services; 
+
 namespace assessment2526.Views;
 
 public partial class SignUpPage : ContentPage
 {
+    // Create one instance of the service to use
+    private readonly AuthService _authService = new AuthService();
+
     public SignUpPage()
     {
         InitializeComponent();
@@ -9,18 +16,31 @@ public partial class SignUpPage : ContentPage
 
     private async void OnSignUpClicked(object sender, EventArgs e)
     {
-        if (PasswordEntry.Text != ConfirmPasswordEntry.Text)
+        // 1. Validation: Check if boxes are empty
+        if (string.IsNullOrEmpty(EmailEntry.Text) || string.IsNullOrEmpty(PasswordEntry.Text))
         {
-            await DisplayAlert("Error", "Passwords do not match!", "OK");
+            await DisplayAlert("Error", "Please fill in all fields", "OK");
             return;
         }
 
-        await DisplayAlert("Success", "Account created (Simulated)", "OK");
-    }
+        try
+        {
+            // 2. Call the Engine
+            var user = await _authService.SignUpWithEmailAsync(
+                EmailEntry.Text,
+                PasswordEntry.Text,
+                NameEntry.Text);
 
-    private async void OnLoginTapped(object sender, EventArgs e)
-    {
-        // Go back to the previous page (Login)
-        await Navigation.PopAsync();
+            // 3. Success!
+            await DisplayAlert("Success", $"Welcome to the trail, {user.Info.DisplayName}!", "OK");
+
+            // Go back to Login screen
+            await Navigation.PopAsync();
+        }
+        catch (Exception ex)
+        {
+            // 4. Handle errors (e.g. "Email already in use")
+            await DisplayAlert("Sign Up Failed", ex.Message, "OK");
+        }
     }
 }
