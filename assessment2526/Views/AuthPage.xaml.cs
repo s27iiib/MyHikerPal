@@ -12,8 +12,9 @@ public partial class AuthPage : ContentPage
         await DisplayAlert("Auth", "Button Connected!", "OK");
     }
 
-    private void OnToggleModeClicked(object sender, EventArgs e)
+    private async void OnToggleModeClicked(object sender, EventArgs e)
     {
-       
+        // Redirect to the Create Account Page
+        await Navigation.PushAsync(new SignUpPage());
     }
 }
