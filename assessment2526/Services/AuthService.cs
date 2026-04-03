@@ -26,4 +26,21 @@ public class AuthService
         // Initialize the client
         _client = new FirebaseAuthClient(config);
     }
+    // This method sends the hiker's details to the Firebase cloud
+    public async Task<User> SignUpWithEmailAsync(string email, string password, string displayName)
+    {
+        try
+        {
+            // Create the user in Firebase
+            var userCredential = await _client.CreateUserWithEmailAndPasswordAsync(email, password, displayName);
+
+            // Return the user object (contains the unique ID)
+            return userCredential.User;
+        }
+        catch (Exception ex)
+        {
+            // If the email is already taken or the password is too weak, this will catch it
+            throw new Exception($"Registration failed: {ex.Message}");
+        }
+    }
 }
