@@ -12,7 +12,8 @@ public class AuthService
 
     private readonly FirebaseAuthClient _client;
 
-    // 2. The Constructor: Sets up the connection
+    public FirebaseAuthClient Client => _client;
+
     public AuthService()
     {
         var config = new FirebaseAuthConfig
@@ -54,7 +55,6 @@ public class AuthService
         }
         catch (Exception ex)
         {
-            // This will show errors like "Invalid Password"
             throw new Exception(ex.Message);
         }
     }
