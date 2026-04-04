@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="assessment2526.Views.SettingsPage"
+             Title="Profile Settings"
+             BackgroundColor="{StaticResource RefDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30">
+
+            <Label Text="Account Settings" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   Margin="0,0,0,10"/>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Display Name" TextColor="#999" FontSize="14" />
+                <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="NewNameEntry" 
+                           Placeholder="Enter new name" 
+                           PlaceholderColor="#666" 
+                           TextColor="White" />
+                </Border>
+                <Button Text="Save Name" 
+                        Clicked="OnUpdateNameClicked" 
+                        BackgroundColor="{StaticResource RefAccent}" 
+                        TextColor="Black" 
+                        CornerRadius="12" 
+                        HeightRequest="50" />
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="#333" Margin="0,10"/>
+
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Security &amp; Privacy" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="White" />
+
+                <Label Text="Current Password" TextColor="White" />
+                <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="CurrentPasswordEntry" 
+                           IsPassword="True" 
+                           Placeholder="Verify old password" 
+                           PlaceholderColor="#666" 
+                           TextColor="White" />
+                </Border>
+
+                <Label Text="New Password" TextColor="White" />
+                <Border StrokeThickness="0" BackgroundColor="{StaticResource RefCard}" Padding="15,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="NewPasswordEntry" 
+                           IsPassword="True" 
+                           Placeholder="Min 6 characters" 
+                           PlaceholderColor="#666" 
+                           TextColor="White" />
+                </Border>
+
+                <Button Text="Update Password" 
+                        Clicked="OnChangePasswordClicked" 
+                        BackgroundColor="{StaticResource RefCard}" 
+                        TextColor="White" 
+                        CornerRadius="12" 
+                        HeightRequest="55" />
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="1" Color="#333" Margin="0,10"/>
+
+            <Button Text="Logout" 
+                    Clicked="OnLogoutClicked" 
+                    BackgroundColor="#FF4444" 
+                    TextColor="White" 
+                    FontAttributes="Bold"
+                    CornerRadius="12" 
+                    HeightRequest="55" 
+                    Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

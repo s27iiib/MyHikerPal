@@ -28,6 +28,11 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="22"/>
                 </Border.StrokeShape>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileClicked" />
+                </Border.GestureRecognizers>
+
                 <Image Source="splash.svg" 
                        HeightRequest="24" 
                        WidthRequest="24" 
@@ -39,33 +44,20 @@
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Spacing="24">
 
-                <Border BackgroundColor="{StaticResource RefCard}" 
-                        Padding="0" 
-                        StrokeThickness="0">
+                <Border BackgroundColor="{StaticResource RefCard}" Padding="0" StrokeThickness="0">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="24"/>
                     </Border.StrokeShape>
                     <Grid RowDefinitions="220, Auto">
-                        <Image Source="featured_placeholder.png" 
-                               Aspect="AspectFill" 
-                               Grid.Row="0" 
-                               HeightRequest="220" />
+                        <Image Source="featured_placeholder.png" Aspect="AspectFill" Grid.Row="0" HeightRequest="220" />
                         <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="5">
-                            <Label Text="Active Tracking" 
-                                   FontSize="20" 
-                                   FontAttributes="Bold" 
-                                   TextColor="White" />
-                            <Label Text="Your journey is being mapped in real-time" 
-                                   Style="{StaticResource SubTextStyle}" />
+                            <Label Text="Active Tracking" FontSize="20" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="Your journey is being mapped in real-time" Style="{StaticResource SubTextStyle}" />
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
 
-                <Grid ColumnDefinitions="*,*" 
-                      RowDefinitions="120,120" 
-                      ColumnSpacing="16" 
-                      RowSpacing="16">
-
+                <Grid ColumnDefinitions="*,*" RowDefinitions="120,120" ColumnSpacing="16" RowSpacing="16">
                     <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="16"/>
@@ -75,7 +67,6 @@
                             <Label Text="Maps" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White"/>
                         </VerticalStackLayout>
                     </Border>
-
                     <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="16"/>
@@ -85,7 +76,6 @@
                             <Label Text="Camera" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White"/>
                         </VerticalStackLayout>
                     </Border>
-
                     <Border Grid.Row="1" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="16"/>
@@ -95,7 +85,6 @@
                             <Label Text="History" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White"/>
                         </VerticalStackLayout>
                     </Border>
-
                     <Border Grid.Row="1" Grid.Column="1" BackgroundColor="{StaticResource RefAccent}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="16"/>
