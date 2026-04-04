@@ -4,11 +4,39 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:assessment2526.Views"
-    Title="Hiker Discovery App">
+    Title="Hiker Discovery App"
+    Shell.FlyoutBehavior="Disabled">
 
     <ShellContent
         Title="Login"
         ContentTemplate="{DataTemplate views:AuthPage}"
-        Route="AuthPage" />
+        Route="AuthPage" 
+        Shell.TabBarIsVisible="False" />
+
+    <TabBar x:Name="MainTabBar">
+
+        <Tab Title="Home" Icon="dash_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:HomePage}" Route="HomePage" />
+        </Tab>
+
+        <Tab Title="Map" Icon="map_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:MapPage}" Route="MapPage" />
+        </Tab>
+
+        <Tab Title="Camera" Icon="camera_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:CameraPage}" Route="CameraPage" />
+        </Tab>
+
+        <Tab Title="Gallery" Icon="gallery_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate views:GalleryPage}" Route="GalleryPage" />
+        </Tab>
+
+    </TabBar>
+
+    <ShellContent
+        Title="Settings"
+        ContentTemplate="{DataTemplate views:SettingsPage}"
+        Route="SettingsPage" 
+        IsVisible="False" />
 
 </Shell>

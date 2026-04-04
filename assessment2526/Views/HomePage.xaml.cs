@@ -20,17 +20,14 @@ public partial class HomePage : ContentPage
 
     private void LoadUserGreeting()
     {
-        try
+        var user = _authService.Client?.User;
+        if (user != null && !string.IsNullOrEmpty(user.Info.DisplayName))
         {
-            var user = _authService.Client?.User;
-            if (user != null && !string.IsNullOrEmpty(user.Info.DisplayName))
-            {
-                WelcomeLabel.Text = $"Happy Trails, {user.Info.DisplayName}!";
-            }
+            WelcomeLabel.Text = $"Welcome, {user.Info.DisplayName}!";
         }
-        catch
+        else
         {
-            WelcomeLabel.Text = "Hello, Explorer";
+            WelcomeLabel.Text = "Welcome, Hiker!";
         }
     }
 
