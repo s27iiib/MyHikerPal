@@ -11,7 +11,6 @@ public partial class AuthPage : ContentPage
         InitializeComponent();
     }
 
-    // This handles the "Login" button click
     private async void OnLoginClicked(object sender, EventArgs e)
     {
         try
@@ -19,33 +18,31 @@ public partial class AuthPage : ContentPage
             string email = LoginEmailEntry.Text;
             string password = LoginPasswordEntry.Text;
 
-            // 1. Validation
             if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
             {
                 await DisplayAlert("Error", "Please enter both email and password.", "OK");
                 return;
             }
 
-            // 2. Call the Firebase Engine
             var user = await _authService.LoginWithEmailAsync(email, password);
 
-            // 3. Success!
             await DisplayAlert("Success", $"Welcome back, {user.Info.DisplayName}!", "OK");
 
-            // Navigate to the main app screen (MainPage)
-            Application.Current.MainPage = new NavigationPage(new MainPage());
+            // Navigate to the HomePage Dashboard
+            if (Application.Current?.Windows.Count > 0)
+            {
+                Application.Current.Windows[0].Page = new NavigationPage(new HomePage());
+            }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            // 4. Handle "Wrong Password" or "No Internet"
             await DisplayAlert("Login Failed", "Invalid email or password.", "OK");
         }
     }
 
-    // This handles the "Don't have an account? Sign Up" link
-    private async void OnSignUpTapped(object sender, EventArgs e)
+    private async void OnSignUpTapped(object sender, TappedEventArgs e)
     {
-        // Pushes the SignUpPage onto the navigation stack
+        // This takes the user to the SignUpPage
         await Navigation.PushAsync(new SignUpPage());
     }
 }

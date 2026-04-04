@@ -2,20 +2,111 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="assessment2526.Views.HomePage"
-             BackgroundColor="{StaticResource RefDark}">
+             Title="Discovery Hub"
+             BackgroundColor="{StaticResource RefDark}"
+             NavigationPage.HasNavigationBar="False">
 
-    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="24" RowSpacing="20">
 
-        <Label x:Name="WelcomeLabel" 
-               Text="Welcome, Explorer!"
-               FontSize="24"
-               FontAttributes="Bold"
-               TextColor="White"
-               HorizontalOptions="Center" />
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                <Label x:Name="WelcomeLabel" 
+                       Text="Hello, Explorer" 
+                       Style="{StaticResource SubTextStyle}" />
+                <Label Text="Discover Today" 
+                       FontSize="28" 
+                       FontAttributes="Bold" 
+                       TextColor="White" />
+            </VerticalStackLayout>
 
-        <Label Text="Ready for your next hike?"
-               TextColor="#999"
-               HorizontalOptions="Center" />
+            <Border Grid.Column="1" 
+                    HeightRequest="44" 
+                    WidthRequest="44" 
+                    BackgroundColor="#2A2A2A" 
+                    StrokeThickness="0"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+                <Image Source="splash.svg" 
+                       HeightRequest="24" 
+                       WidthRequest="24" 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center" />
+            </Border>
+        </Grid>
 
-    </VerticalStackLayout>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="24">
+
+                <Border BackgroundColor="{StaticResource RefCard}" 
+                        Padding="0" 
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24"/>
+                    </Border.StrokeShape>
+                    <Grid RowDefinitions="220, Auto">
+                        <Image Source="featured_placeholder.png" 
+                               Aspect="AspectFill" 
+                               Grid.Row="0" 
+                               HeightRequest="220" />
+                        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="5">
+                            <Label Text="Active Tracking" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold" 
+                                   TextColor="White" />
+                            <Label Text="Your journey is being mapped in real-time" 
+                                   Style="{StaticResource SubTextStyle}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" 
+                      RowDefinitions="120,120" 
+                      ColumnSpacing="16" 
+                      RowSpacing="16">
+
+                    <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📍" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Maps" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📷" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Camera" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="📜" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="History" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" BackgroundColor="{StaticResource RefAccent}" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <Label Text="🚨" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="SOS" FontAttributes="Bold" TextColor="Black" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>
