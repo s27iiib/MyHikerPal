@@ -1,6 +1,6 @@
 namespace assessment2526.Views;
 
-public partial class CameraPage : ContentView
+public partial class CameraPage : ContentPage
 {
 	public CameraPage()
 	{

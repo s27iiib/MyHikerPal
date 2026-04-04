@@ -15,15 +15,8 @@
 
         <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,10,0,10">
             <VerticalStackLayout Grid.Column="0" Spacing="2">
-                <Label x:Name="WelcomeLabel" 
-                       Text="Welcome, Hiker!" 
-                       FontSize="18" 
-                       FontAttributes="Bold" 
-                       TextColor="{StaticResource RefAccent}" />
-                <Label Text="Your Stats" 
-                       FontSize="28" 
-                       FontAttributes="Bold" 
-                       TextColor="White" />
+                <Label x:Name="WelcomeLabel" Text="Welcome, Hiker!" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource RefAccent}" />
+                <Label Text="Your Stats" FontSize="28" FontAttributes="Bold" TextColor="White" />
             </VerticalStackLayout>
 
             <Border Grid.Column="1" HeightRequest="50" WidthRequest="50" BackgroundColor="#25FFFFFF" StrokeThickness="0">
@@ -56,19 +49,17 @@
                         <RoundRectangle CornerRadius="20"/>
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="*,*,*">
-                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
-                            <Label Text="3.1" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                            <Label Text="Miles" FontSize="12" TextColor="#B0FFFFFF" HorizontalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                            <Label Text="3.1" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Miles" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
-
-                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="2">
-                            <Label Text="1h 42m" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                            <Label Text="Time" FontSize="12" TextColor="#B0FFFFFF" HorizontalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                            <Label Text="1h 42m" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Time" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
-
-                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="2">
-                            <Label Text="4,210" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
-                            <Label Text="Trail Steps" FontSize="12" TextColor="#B0FFFFFF" HorizontalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Label Text="4,210" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Trail Steps" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
@@ -118,7 +109,10 @@
                         FontAttributes="Bold" 
                         CornerRadius="15" 
                         HeightRequest="60" 
-                        Margin="0,10,0,20"/>
+                        Margin="0,10,0,0"/>
+
+                <BoxView HeightRequest="40" Color="Transparent" />
+
             </VerticalStackLayout>
         </ScrollView>
     </Grid>

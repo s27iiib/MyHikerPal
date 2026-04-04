@@ -5,7 +5,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:assessment2526.Views"
     Title="Hiker Discovery App"
-    Shell.FlyoutBehavior="Disabled">
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#0F0F13"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White">
 
     <ShellContent
         Title="Login"
@@ -13,21 +16,25 @@
         Route="AuthPage" 
         Shell.TabBarIsVisible="False" />
 
-    <TabBar x:Name="MainTabBar">
+    <TabBar x:Name="MainTabBar"
+            Shell.TabBarBackgroundColor="#0A0A0C"
+            Shell.TabBarForegroundColor="{StaticResource RefAccent}"
+            Shell.TabBarUnselectedColor="#4A4A4F"
+            Shell.TabBarTitleColor="White">
 
-        <Tab Title="Home" Icon="dash_icon.png">
+        <Tab Title="Dashboard" Icon="home_24.png">
             <ShellContent ContentTemplate="{DataTemplate views:HomePage}" Route="HomePage" />
         </Tab>
 
-        <Tab Title="Map" Icon="map_icon.png">
+        <Tab Title="Map" Icon="map_24.png">
             <ShellContent ContentTemplate="{DataTemplate views:MapPage}" Route="MapPage" />
         </Tab>
 
-        <Tab Title="Camera" Icon="camera_icon.png">
+        <Tab Title="Camera" Icon="camera_24.png">
             <ShellContent ContentTemplate="{DataTemplate views:CameraPage}" Route="CameraPage" />
         </Tab>
 
-        <Tab Title="Gallery" Icon="gallery_icon.png">
+        <Tab Title="Memories" Icon="gallery_24.png">
             <ShellContent ContentTemplate="{DataTemplate views:GalleryPage}" Route="GalleryPage" />
         </Tab>
 

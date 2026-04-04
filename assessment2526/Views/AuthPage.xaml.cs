@@ -24,15 +24,18 @@ public partial class AuthPage : ContentPage
                 return;
             }
 
+            // 1. Authenticate with Firebase
             var user = await _authService.LoginWithEmailAsync(email, password);
 
-            await DisplayAlert("Success", $"Welcome back, {user.Info.DisplayName}!", "OK");
+            // 2. Determine the greeting name
+            string displayName = !string.IsNullOrEmpty(user.Info.DisplayName)
+                                 ? user.Info.DisplayName
+                                 : "Hiker";
 
-            // Navigate to the HomePage Dashboard
-            if (Application.Current?.Windows.Count > 0)
-            {
-                Application.Current.Windows[0].Page = new NavigationPage(new HomePage());
-            }
+            await DisplayAlert("Success", $"Welcome back, {displayName}!", "OK");
+
+           
+            await Shell.Current.GoToAsync("//HomePage");
         }
         catch (Exception)
         {
@@ -42,7 +45,7 @@ public partial class AuthPage : ContentPage
 
     private async void OnSignUpTapped(object sender, TappedEventArgs e)
     {
-        // This takes the user to the SignUpPage
+        // Navigates to the SignUpPage within the login flow
         await Navigation.PushAsync(new SignUpPage());
     }
 }
