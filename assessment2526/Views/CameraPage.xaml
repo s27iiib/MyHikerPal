@@ -8,21 +8,29 @@
 
     <Grid RowDefinitions="Auto, *, Auto">
 
-        <BoxView Grid.Row="0" Color="#1A1A1A" HeightRequest="60" />
+        <BoxView Grid.Row="0" Color="#1A1A1A" HeightRequest="70" />
 
         <Grid Grid.Row="0" ColumnDefinitions="*, *" Padding="15">
 
-            <Button x:Name="FlashBtn"
-                    Grid.Column="0"
-                    Text="⚡ Auto"
-                    Clicked="OnFlashClicked"
-                    BackgroundColor="#333333"
-                    TextColor="White"
-                    FontSize="12"
-                    HeightRequest="40"
-                    WidthRequest="100"
-                    HorizontalOptions="Start"
-                    CornerRadius="20" />
+            <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+
+                <Ellipse x:Name="FlashIndicator"
+                         WidthRequest="12"
+                         HeightRequest="12"
+                         Fill="Orange"
+                         IsVisible="False"
+                         VerticalOptions="Center" />
+
+                <Button x:Name="FlashBtn"
+                        Text="⚡ Auto"
+                        Clicked="OnFlashClicked"
+                        BackgroundColor="#333333"
+                        TextColor="White"
+                        FontSize="12"
+                        HeightRequest="40"
+                        WidthRequest="90"
+                        CornerRadius="20" />
+            </HorizontalStackLayout>
 
             <ImageButton Grid.Column="1"
                          Source="camera_24.png" 
@@ -57,7 +65,7 @@
                     CornerRadius="12"
                     ZIndex="1" />
 
-            <Label Text="Tap to save a mountain memory" 
+            <Label Text="Capture the trail ahead" 
                    TextColor="Gray" 
                    HorizontalOptions="Center" 
                    FontSize="12" />

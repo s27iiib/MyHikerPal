@@ -51,5 +51,6 @@ public partial class CameraPage : ContentPage
         };
 
         FlashBtn.Text = $"⚡ {HikerCam.CameraFlashMode}";
+        FlashIndicator.IsVisible = (HikerCam.CameraFlashMode == CameraFlashMode.On);
     }
 }
