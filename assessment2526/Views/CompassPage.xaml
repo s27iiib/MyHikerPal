@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="assessment2526.Views.CompassPage"
+             Title="Compass"
+             BackgroundColor="#121212">
+
+    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="30">
+
+        <Grid WidthRequest="300" HeightRequest="300">
+            <Image Source="compass_rose.png" 
+                   Aspect="AspectFit" 
+                   Opacity="0.6" />
+
+            <Image x:Name="CompassNeedle" 
+                   Source="compass_needle.png" 
+                   Aspect="AspectFit" 
+                   Rotation="0" />
+        </Grid>
+
+        <VerticalStackLayout Spacing="5">
+            <Label x:Name="HeadingLabel" 
+                   Text="0° N" 
+                   FontSize="42" 
+                   TextColor="White" 
+                   HorizontalOptions="Center" 
+                   FontAttributes="Bold"/>
+
+            <Label Text="Keep device level for accuracy" 
+                   TextColor="Gray" 
+                   FontSize="12"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

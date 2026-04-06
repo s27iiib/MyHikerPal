@@ -1,7 +1,9 @@
 using assessment2526.Services;
+using System;
 
 namespace assessment2526.Views;
 
+[Microsoft.Maui.Controls.Xaml.XamlCompilation(Microsoft.Maui.Controls.Xaml.XamlCompilationOptions.Compile)]
 public partial class HomePage : ContentPage
 {
     private readonly AuthService _authService;
@@ -31,8 +33,13 @@ public partial class HomePage : ContentPage
         }
     }
 
-    private async void OnProfileClicked(object sender, EventArgs e)
+    private async void OnProfileClicked(object? sender, EventArgs e)
     {
         await Navigation.PushAsync(new SettingsPage());
+    }
+
+    public async void OnCompassClicked(object? sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new CompassPage());
     }
 }

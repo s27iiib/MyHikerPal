@@ -74,6 +74,7 @@
                             <Label Text="History" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
+
                     <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="18"/>
@@ -83,6 +84,7 @@
                             <Label Text="Routes" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
+
                     <Border Grid.Row="1" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="18"/>
@@ -92,13 +94,17 @@
                             <Label Text="Water" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
+
                     <Border Grid.Row="1" Grid.Column="1" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="18"/>
                         </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCompassClicked" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
-                            <Label Text="❤️" FontSize="26" HorizontalOptions="Center"/>
-                            <Label Text="Health" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="🧭" FontSize="26" HorizontalOptions="Center"/>
+                            <Label Text="Compass" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
                 </Grid>
