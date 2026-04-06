@@ -3,17 +3,54 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="assessment2526.Views.CameraPage"
-             Title="Camera Test">
+             Title="Hiker Cam"
+             BackgroundColor="Black">
 
-    <Grid BackgroundColor="Black">
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <BoxView Grid.Row="0" Color="#1A1A1A" HeightRequest="60" />
+        <HorizontalStackLayout Grid.Row="0" 
+                               HorizontalOptions="End" 
+                               VerticalOptions="Center" 
+                               Padding="15">
+
+            <ImageButton Source="camera_24.png" 
+                         HeightRequest="40" 
+                         WidthRequest="40"
+                         Clicked="OnSwitchCameraClicked"
+                         ToolTipProperties.Text="Flip Camera"
+                         BackgroundColor="Transparent">
+                <ImageButton.Shadow>
+                    <Shadow Brush="Black" Offset="2,2" Radius="5" />
+                </ImageButton.Shadow>
+            </ImageButton>
+        </HorizontalStackLayout>
+
         <toolkit:CameraView x:Name="HikerCam"
+                            Grid.Row="1"
                             HorizontalOptions="Fill"
                             VerticalOptions="Fill" />
 
-        <Label Text="If you see your face, the camera is working!" 
-               TextColor="White" 
-               VerticalOptions="Start" 
-               HorizontalOptions="Center" 
-               Margin="20"/>
+        <VerticalStackLayout Grid.Row="2" 
+                             Padding="25" 
+                             BackgroundColor="#1A1A1A" 
+                             Spacing="10">
+
+            <Button Text="📸 CAPTURE PHOTO"
+                    Clicked="OnCaptureClicked"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    HeightRequest="60"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    ZIndex="1" />
+
+            <Label Text="Tap to save a memory" 
+                   TextColor="Gray" 
+                   HorizontalOptions="Center" 
+                   FontSize="12" />
+        </VerticalStackLayout>
+
     </Grid>
 </ContentPage>
