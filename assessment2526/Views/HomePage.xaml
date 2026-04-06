@@ -39,8 +39,8 @@
                     </Border.StrokeShape>
                     <VerticalStackLayout Spacing="10">
                         <Label Text="🏃 Total Steps Today" FontSize="14" TextColor="#B0FFFFFF" />
-                        <Label Text="8,432" FontSize="42" FontAttributes="Bold" TextColor="White" />
-                        <ProgressBar Progress="0.8" ProgressColor="{StaticResource RefAccent}" ScaleY="2" Margin="0,5,0,0"/>
+                        <Label x:Name="TotalStepsLabel" Text="0" FontSize="42" FontAttributes="Bold" TextColor="White" />
+                        <ProgressBar x:Name="StepProgressBar" Progress="0" ProgressColor="{StaticResource RefAccent}" ScaleY="2" Margin="0,5,0,0"/>
                     </VerticalStackLayout>
                 </Border>
 
@@ -58,7 +58,7 @@
                             <Label Text="Time" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
-                            <Label Text="4,210" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label x:Name="TrailStepsLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="White"/>
                             <Label Text="Trail Steps" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
                     </Grid>
