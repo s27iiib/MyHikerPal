@@ -41,4 +41,15 @@ public partial class CameraPage : ContentPage
             await DisplayAlert("Error", $"Capture failed: {ex.Message}", "OK");
         }
     }
+    private void OnFlashClicked(object sender, EventArgs e)
+    {
+        HikerCam.CameraFlashMode = HikerCam.CameraFlashMode switch
+        {
+            CameraFlashMode.Off => CameraFlashMode.On,
+            CameraFlashMode.On => CameraFlashMode.Auto,
+            _ => CameraFlashMode.Off
+        };
+
+        FlashBtn.Text = $"⚡ {HikerCam.CameraFlashMode}";
+    }
 }

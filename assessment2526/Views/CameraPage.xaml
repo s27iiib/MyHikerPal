@@ -9,22 +9,33 @@
     <Grid RowDefinitions="Auto, *, Auto">
 
         <BoxView Grid.Row="0" Color="#1A1A1A" HeightRequest="60" />
-        <HorizontalStackLayout Grid.Row="0" 
-                               HorizontalOptions="End" 
-                               VerticalOptions="Center" 
-                               Padding="15">
 
-            <ImageButton Source="camera_24.png" 
+        <Grid Grid.Row="0" ColumnDefinitions="*, *" Padding="15">
+
+            <Button x:Name="FlashBtn"
+                    Grid.Column="0"
+                    Text="⚡ Auto"
+                    Clicked="OnFlashClicked"
+                    BackgroundColor="#333333"
+                    TextColor="White"
+                    FontSize="12"
+                    HeightRequest="40"
+                    WidthRequest="100"
+                    HorizontalOptions="Start"
+                    CornerRadius="20" />
+
+            <ImageButton Grid.Column="1"
+                         Source="camera_24.png" 
                          HeightRequest="40" 
                          WidthRequest="40"
                          Clicked="OnSwitchCameraClicked"
-                         ToolTipProperties.Text="Flip Camera"
+                         HorizontalOptions="End"
                          BackgroundColor="Transparent">
                 <ImageButton.Shadow>
                     <Shadow Brush="Black" Offset="2,2" Radius="5" />
                 </ImageButton.Shadow>
             </ImageButton>
-        </HorizontalStackLayout>
+        </Grid>
 
         <toolkit:CameraView x:Name="HikerCam"
                             Grid.Row="1"
@@ -46,7 +57,7 @@
                     CornerRadius="12"
                     ZIndex="1" />
 
-            <Label Text="Tap to save a memory" 
+            <Label Text="Tap to save a mountain memory" 
                    TextColor="Gray" 
                    HorizontalOptions="Center" 
                    FontSize="12" />
