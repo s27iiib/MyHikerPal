@@ -21,20 +21,16 @@ public partial class HomePage : ContentPage
         base.OnAppearing();
         LoadUserGreeting();
 
-        // 1. Request Physical Activity Permissions (Required for Pedometer)
         var status = await Permissions.RequestAsync<Permissions.Sensors>();
 
         if (status == PermissionStatus.Granted)
         {
-            // 2. Subscribe to step changes from the Service
             _stepService.TotalStepsChanged += (s, steps) =>
             {
-                // UI updates must be run on the Main Thread
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
                     TotalStepsLabel.Text = steps.ToString("N0");
 
-                    // Update Progress Bar based on a 10,000 step goal
                     double progress = (double)steps / 10000;
                     StepProgressBar.Progress = Math.Min(1.0, progress);
                 });
@@ -68,5 +64,9 @@ public partial class HomePage : ContentPage
     public async void OnCompassClicked(object? sender, EventArgs e)
     {
         await Navigation.PushAsync(new CompassPage());
+    }
+    private async void OnTrailStatsClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new TrailSessionPage(_stepService));
     }
 }

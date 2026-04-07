@@ -48,6 +48,9 @@
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="20"/>
                     </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTrailStatsClicked" />
+                    </Border.GestureRecognizers>
                     <Grid ColumnDefinitions="*,*,*">
                         <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
                             <Label Text="3.1" FontSize="22" FontAttributes="Bold" TextColor="White"/>
