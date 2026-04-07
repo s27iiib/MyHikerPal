@@ -1,4 +1,5 @@
-﻿using Microsoft.Maui.Storage;
+﻿using System.Diagnostics;
+using Microsoft.Maui.Storage;
 
 namespace assessment2526.Services;
 
@@ -8,12 +9,31 @@ public class StepCounterService
     public int TotalStepsToday { get; private set; } = 0;
     public event EventHandler<int>? TotalStepsChanged;
 
+    private IDispatcherTimer _globalTimer;
     public bool IsTrailActive { get; set; } = false;
+    public int TrailStartStepBaseline { get; set; } = 0;
+    public Stopwatch TrailStopwatch { get; } = new();
+    public string StartCoords { get; set; } = "Not Set";
+    public string StartElevation { get; set; } = "-- m";
+
     public int TrailSteps { get; private set; } = 0;
     public string TrailTime { get; private set; } = "00:00:00";
     public double TrailDistance { get; private set; } = 0.0;
 
     public event EventHandler? TrailDataUpdated;
+
+    public StepCounterService()
+    {
+        _globalTimer = Dispatcher.GetForCurrentThread().CreateTimer();
+        _globalTimer.Interval = TimeSpan.FromSeconds(1);
+        _globalTimer.Tick += (s, e) =>
+        {
+            if (IsTrailActive)
+            {
+                UpdateTrailLiveStats();
+            }
+        };
+    }
 
     public void UpdateRawSteps(int totalStepsSinceReboot)
     {
@@ -43,20 +63,42 @@ public class StepCounterService
 
         TotalStepsChanged?.Invoke(this, TotalStepsToday);
     }
-    public void UpdateTrailLiveStats(int steps, string time, double distance)
+
+    public void UpdateTrailLiveStats()
     {
-        TrailSteps = steps;
-        TrailTime = time;
-        TrailDistance = distance;
+        if (IsTrailActive)
+        {
+            TrailSteps = TotalStepsToday - TrailStartStepBaseline;
+            TrailDistance = TrailSteps / 1312.0;
+            TrailTime = TrailStopwatch.Elapsed.ToString(@"hh\:mm\:ss");
+        }
 
         TrailDataUpdated?.Invoke(this, EventArgs.Empty);
     }
-    public void ResetTrailStats()
+
+    public void StartTrailLogic()
+    {
+        IsTrailActive = true;
+        TrailStopwatch.Start();
+        _globalTimer.Start();
+    }
+
+    public void StopTrailLogic()
     {
         IsTrailActive = false;
+        TrailStopwatch.Stop();
+        _globalTimer.Stop();
+    }
+
+    public void ResetTrailStats()
+    {
+        StopTrailLogic();
+        TrailStopwatch.Reset();
         TrailSteps = 0;
         TrailTime = "00:00:00";
         TrailDistance = 0.0;
+        StartCoords = "Not Set";
+        StartElevation = "-- m";
         TrailDataUpdated?.Invoke(this, EventArgs.Empty);
     }
 }
