@@ -13,6 +13,7 @@ public partial class HomePage : ContentPage
     {
         InitializeComponent();
         _authService = new AuthService();
+
         _stepService = new StepCounterService();
     }
 
@@ -21,25 +22,67 @@ public partial class HomePage : ContentPage
         base.OnAppearing();
         LoadUserGreeting();
 
+        UpdateTrailUI();
+
         var status = await Permissions.RequestAsync<Permissions.Sensors>();
 
         if (status == PermissionStatus.Granted)
         {
-            _stepService.TotalStepsChanged += (s, steps) =>
-            {
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    TotalStepsLabel.Text = steps.ToString("N0");
+            _stepService.TotalStepsChanged += OnTotalStepsChanged;
 
-                    double progress = (double)steps / 10000;
-                    StepProgressBar.Progress = Math.Min(1.0, progress);
-                });
-            };
+            _stepService.TrailDataUpdated += OnTrailDataUpdated;
 
 #if ANDROID
             var androidSensor = new assessment2526.Platforms.Android.StepSensorImplementation(_stepService);
             androidSensor.Start();
 #endif
+        }
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        _stepService.TotalStepsChanged -= OnTotalStepsChanged;
+        _stepService.TrailDataUpdated -= OnTrailDataUpdated;
+    }
+
+    private void OnTotalStepsChanged(object? sender, int steps)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            TotalStepsLabel.Text = steps.ToString("N0");
+            double progress = (double)steps / 10000; 
+            StepProgressBar.Progress = Math.Min(1.0, progress);
+        });
+    }
+
+    private void OnTrailDataUpdated(object? sender, EventArgs e)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            UpdateTrailUI();
+        });
+    }
+
+    private void UpdateTrailUI()
+    {
+        if (_stepService.IsTrailActive)
+        {
+            HomeDistanceLabel.Text = _stepService.TrailDistance.ToString("F2");
+            HomeTimeLabel.Text = _stepService.TrailTime;
+            HomeTrailStepsLabel.Text = _stepService.TrailSteps.ToString("N0");
+
+            HomeTimeLabel.TextColor = Colors.White;
+            HomeStatusLabel.Text = "ACTIVE";
+        }
+        else
+        {
+            HomeDistanceLabel.Text = "---";
+            HomeTimeLabel.Text = "START";
+            HomeTrailStepsLabel.Text = "---";
+
+            HomeTimeLabel.TextColor = (Color)Application.Current.Resources["RefAccent"];
+            HomeStatusLabel.Text = "TRAIL";
         }
     }
 
@@ -65,6 +108,7 @@ public partial class HomePage : ContentPage
     {
         await Navigation.PushAsync(new CompassPage());
     }
+
     private async void OnTrailStatsClicked(object sender, EventArgs e)
     {
         await Navigation.PushAsync(new TrailSessionPage(_stepService));

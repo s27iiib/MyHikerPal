@@ -51,21 +51,32 @@
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnTrailStatsClicked" />
                     </Border.GestureRecognizers>
+
                     <Grid ColumnDefinitions="*,*,*">
                         <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
-                            <Label Text="3.1" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label x:Name="HomeDistanceLabel" Text="---" FontSize="22" FontAttributes="Bold" TextColor="White"/>
                             <Label Text="Miles" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
+
                         <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
-                            <Label Text="1h 42m" FontSize="22" FontAttributes="Bold" TextColor="White"/>
-                            <Label Text="Time" FontSize="12" TextColor="#B0FFFFFF"/>
+                            <Label x:Name="HomeTimeLabel" Text="START" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource RefAccent}"/>
+                            <Label x:Name="HomeStatusLabel" Text="TRAIL" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
+
                         <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
-                            <Label x:Name="TrailStepsLabel" Text="0" FontSize="22" FontAttributes="Bold" TextColor="White"/>
-                            <Label Text="Trail Steps" FontSize="12" TextColor="#B0FFFFFF"/>
+                            <Label x:Name="HomeTrailStepsLabel" Text="---" FontSize="22" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Steps" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
+
+                <Button Text="🚨 EMERGENCY SOS" 
+         BackgroundColor="#FF4444" 
+         TextColor="White" 
+         FontAttributes="Bold" 
+         CornerRadius="15" 
+         HeightRequest="60" 
+         Margin="0,10,0,0"/>
 
                 <Grid ColumnDefinitions="*,*" RowDefinitions="130,130" ColumnSpacing="16" RowSpacing="16">
                     <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
@@ -112,15 +123,8 @@
                     </Border>
                 </Grid>
 
-                <Button Text="🚨 EMERGENCY SOS" 
-                        BackgroundColor="#FF4444" 
-                        TextColor="White" 
-                        FontAttributes="Bold" 
-                        CornerRadius="15" 
-                        HeightRequest="60" 
-                        Margin="0,10,0,0"/>
+               
 
-                <BoxView HeightRequest="40" Color="Transparent" />
 
             </VerticalStackLayout>
         </ScrollView>
