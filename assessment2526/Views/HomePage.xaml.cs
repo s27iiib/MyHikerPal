@@ -9,11 +9,11 @@ public partial class HomePage : ContentPage
     private readonly AuthService _authService;
     private readonly StepCounterService _stepService;
 
-    public HomePage()
+    public HomePage(AuthService authService, StepCounterService stepService)
     {
         InitializeComponent();
-        _authService = new AuthService();
-        _stepService = new StepCounterService();
+        _authService = authService;
+        _stepService = stepService;
     }
 
     protected override void OnAppearing()
@@ -68,6 +68,7 @@ public partial class HomePage : ContentPage
             HomeDistanceLabel.Text = "---";
             HomeTimeLabel.Text = "START";
             HomeTrailStepsLabel.Text = "---";
+
             if (Application.Current != null && Application.Current.Resources.TryGetValue("RefAccent", out var color))
             {
                 HomeTimeLabel.TextColor = (Color)color;
@@ -90,6 +91,11 @@ public partial class HomePage : ContentPage
     }
 
     private async void OnProfileClicked(object? sender, EventArgs e) => await Navigation.PushAsync(new SettingsPage());
+
     public async void OnCompassClicked(object? sender, EventArgs e) => await Navigation.PushAsync(new CompassPage());
-    private async void OnTrailStatsClicked(object sender, EventArgs e) => await Navigation.PushAsync(new TrailSessionPage(_stepService));
+
+    private async void OnTrailStatsClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new TrailSessionPage(_stepService, _authService));
+    }
 }

@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Controls.Hosting;
 using CommunityToolkit.Maui;
+using assessment2526.Services; // Add this using
+using assessment2526.Views;    // Add this using
 
 namespace assessment2526
 {
@@ -12,7 +14,7 @@ namespace assessment2526
             builder
                 .UseMauiApp<App>()
                 .UseMauiMaps()
-                .UseMauiCommunityToolkit() 
+                .UseMauiCommunityToolkit()
                 .UseMauiCommunityToolkitCamera()
                 .ConfigureFonts(fonts =>
                 {
@@ -20,6 +22,16 @@ namespace assessment2526
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                     fonts.AddFont("MaterialIcons-Regular.ttf", "MaterialIcons");
                 });
+
+           
+            builder.Services.AddSingleton<AuthService>();
+            builder.Services.AddSingleton<StepCounterService>();
+            builder.Services.AddSingleton<FirebaseDbService>();
+
+            
+            builder.Services.AddTransient<AuthPage>();
+            builder.Services.AddTransient<HomePage>();
+            builder.Services.AddTransient<TrailSessionPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

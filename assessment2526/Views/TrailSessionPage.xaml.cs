@@ -1,15 +1,21 @@
 using assessment2526.Services;
+using assessment2526.Models;
+using System.Diagnostics;
 
 namespace assessment2526.Views;
 
 public partial class TrailSessionPage : ContentPage
 {
     private readonly StepCounterService _stepService;
+    private readonly AuthService _authService;
+    private readonly FirebaseDbService _dbService;
 
-    public TrailSessionPage(StepCounterService stepService)
+    public TrailSessionPage(StepCounterService stepService, AuthService authService)
     {
         InitializeComponent();
         _stepService = stepService;
+        _authService = authService;
+        _dbService = new FirebaseDbService();
     }
 
     protected override void OnAppearing()
@@ -86,7 +92,32 @@ public partial class TrailSessionPage : ContentPage
     {
         _stepService.StopTrailLogic();
 
-        await DisplayAlert("Hike Complete", $"Steps: {_stepService.TrailSteps}\nTime: {_stepService.TrailTime}", "OK");
+        string currentUserId = _authService.Client?.User?.Uid ?? "Anonymous";
+
+        var hikeToSave = new TrailSession
+        {
+            UserId = currentUserId,
+            Steps = _stepService.TrailSteps,
+            Time = _stepService.TrailTime,
+            Distance = _stepService.TrailDistance,
+            StartLocation = _stepService.StartCoords,
+            Elevation = _stepService.StartElevation,
+            Date = DateTime.Now
+        };
+
+        try
+        {
+            await _dbService.SaveTrailAsync(hikeToSave);
+            await DisplayAlert("Hike Saved", "Your progress is synced to the Google Cloud!", "OK");
+        }
+        catch (Exception ex)
+        {
+           
+            string innerMsg = ex.InnerException != null ? ex.InnerException.Message : "No inner exception";
+            Debug.WriteLine($"FIREBASE ERROR: {ex.Message} | Inner: {innerMsg}");
+
+            await DisplayAlert("Sync Error", $"Error: {ex.Message}\nDetails: {innerMsg}", "OK");
+        }
 
         _stepService.ResetTrailStats();
         await Navigation.PopAsync();
