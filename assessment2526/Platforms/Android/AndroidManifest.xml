@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.microsoft.com/dotnet/2021/maui"
+          xmlns:tools="http://schemas.android.com/tools">
 
 	<application
         android:allowBackup="true"
@@ -14,25 +15,28 @@
 		<meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
-
 	</application>
 
 	<uses-permission android:name="android.permission.CAMERA" />
 	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-
 	<queries>
 		<intent>
 			<action android:name="android.media.action.IMAGE_CAPTURE" />
 		</intent>
 	</queries>
 
+	<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+	<uses-permission android:name="android.permission.BODY_SENSORS" />
+
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
+
 	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-	<uses-feature android:name="android.hardware.location.gps" android:required="false" />
-	<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
-
-	<uses-permission android:name="android.permission.BODY_SENSORS" />
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission android:name="android.permission.INTERNET" />
+
+	<uses-feature android:name="android.hardware.location.gps" android:required="false" />
+	<uses-feature android:name="android.hardware.sensor.accelerometer" android:required="true" />
 
 </manifest>

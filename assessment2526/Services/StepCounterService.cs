@@ -35,6 +35,17 @@ public class StepCounterService
         };
     }
 
+    public void AddManualStep()
+    {
+        TotalStepsToday++;
+        TotalStepsChanged?.Invoke(this, TotalStepsToday);
+
+        if (IsTrailActive)
+        {
+            UpdateTrailLiveStats();
+        }
+    }
+
     public void UpdateRawSteps(int totalStepsSinceReboot)
     {
         DateTime today = DateTime.Today;
@@ -79,6 +90,7 @@ public class StepCounterService
     public void StartTrailLogic()
     {
         IsTrailActive = true;
+        TrailStartStepBaseline = TotalStepsToday;
         TrailStopwatch.Start();
         _globalTimer.Start();
     }
