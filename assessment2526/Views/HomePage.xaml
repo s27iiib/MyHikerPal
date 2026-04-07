@@ -60,7 +60,7 @@
 
                         <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
                             <Label x:Name="HomeTimeLabel" Text="START" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource RefAccent}"/>
-                            <Label x:Name="HomeStatusLabel" Text="TRAIL" FontSize="12" TextColor="#B0FFFFFF"/>
+                            <Label x:Name="HomeStatusLabel" Text="      TRAIL" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
 
                         <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">

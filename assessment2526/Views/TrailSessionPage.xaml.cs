@@ -9,6 +9,7 @@ public partial class TrailSessionPage : ContentPage
     private Stopwatch _stopwatch = new();
     private IDispatcherTimer _timer;
     private readonly StepCounterService _stepService;
+    private int _startStepCount = 0;
 
     public TrailSessionPage(StepCounterService stepService)
     {
@@ -18,7 +19,13 @@ public partial class TrailSessionPage : ContentPage
         _timer = Dispatcher.CreateTimer();
         _timer.Interval = TimeSpan.FromSeconds(1);
         _timer.Tick += (s, e) => {
-            TimerLabel.Text = _stopwatch.Elapsed.ToString(@"hh\:mm\:ss");
+            string timeString = _stopwatch.Elapsed.ToString(@"hh\:mm\:ss");
+            TimerLabel.Text = timeString;
+
+            if (_isTracking)
+            {
+                UpdateServiceStats();
+            }
         };
     }
 
@@ -30,19 +37,19 @@ public partial class TrailSessionPage : ContentPage
             StopTrail();
     }
 
-    private int _startStepCount = 0;
-
     private async Task StartTrail()
     {
         _isTracking = true;
         _stopwatch.Start();
         _timer.Start();
 
+        _stepService.IsTrailActive = true;
+
         _startStepCount = _stepService.TotalStepsToday;
 
         try
         {
-            var location = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.High));
+            var location = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.High, TimeSpan.FromSeconds(10)));
             if (location != null)
             {
                 StartLocationLabel.Text = $"{location.Latitude:F3}, {location.Longitude:F3}";
@@ -64,12 +71,20 @@ public partial class TrailSessionPage : ContentPage
     private void OnStepsUpdated(object? sender, int currentTotal)
     {
         MainThread.BeginInvokeOnMainThread(() => {
-            int sessionSteps = currentTotal - _startStepCount;
-            TrailStepsLabel.Text = sessionSteps.ToString("N0");
-
-            double km = sessionSteps / 1312.0;
-            DistanceLabel.Text = $"{km:F2} km";
+            UpdateServiceStats();
         });
+    }
+
+    private void UpdateServiceStats()
+    {
+        int sessionSteps = _stepService.TotalStepsToday - _startStepCount;
+        double km = sessionSteps / 1312.0;
+        string time = _stopwatch.Elapsed.ToString(@"hh\:mm\:ss");
+
+        _stepService.UpdateTrailLiveStats(sessionSteps, time, km);
+
+        TrailStepsLabel.Text = sessionSteps.ToString("N0");
+        DistanceLabel.Text = $"{km:F2} km";
     }
 
     private void StopTrail()
@@ -79,6 +94,8 @@ public partial class TrailSessionPage : ContentPage
         _timer.Stop();
 
         _stepService.TotalStepsChanged -= OnStepsUpdated;
+
+        _stepService.IsTrailActive = false;
 
         ActionButton.Text = "FINISHED";
         ActionButton.IsEnabled = false;
