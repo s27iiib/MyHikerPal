@@ -6,7 +6,7 @@ namespace assessment2526.Platforms.Android;
 
 public class StepSensorImplementation : Java.Lang.Object, ISensorEventListener
 {
-    private readonly SensorManager _sensorManager;
+    private readonly SensorManager? _sensorManager;
     private readonly StepCounterService _stepService;
     private float _lastAccel = 0;
     private float _currentAccel = 0;
@@ -15,21 +15,21 @@ public class StepSensorImplementation : Java.Lang.Object, ISensorEventListener
     public StepSensorImplementation(StepCounterService stepService)
     {
         _stepService = stepService;
-        _sensorManager = (SensorManager)Microsoft.Maui.ApplicationModel.Platform.CurrentActivity.GetSystemService(Context.SensorService);
+        _sensorManager = Microsoft.Maui.ApplicationModel.Platform.CurrentActivity?.GetSystemService(Context.SensorService) as SensorManager;
     }
 
     public void Start()
     {
-        var accelerometer = _sensorManager.GetDefaultSensor(SensorType.Accelerometer);
-        if (accelerometer != null)
+        var accelerometer = _sensorManager?.GetDefaultSensor(SensorType.Accelerometer);
+        if (accelerometer != null && _sensorManager != null)
         {
             _sensorManager.RegisterListener(this, accelerometer, SensorDelay.Ui);
         }
     }
 
-    public void OnSensorChanged(SensorEvent e)
+    public void OnSensorChanged(SensorEvent? e)
     {
-        if (e.Sensor.Type == SensorType.Accelerometer)
+        if (e?.Sensor?.Type == SensorType.Accelerometer && e.Values != null)
         {
             float x = e.Values[0];
             float y = e.Values[1];
@@ -40,7 +40,6 @@ public class StepSensorImplementation : Java.Lang.Object, ISensorEventListener
             float delta = _currentAccel - _lastAccel;
             _accelMagnitude = _accelMagnitude * 0.9f + delta;
 
-            // This threshold determines how hard you have to "shake"
             if (_accelMagnitude > 12)
             {
                 _stepService.AddManualStep();
@@ -48,5 +47,5 @@ public class StepSensorImplementation : Java.Lang.Object, ISensorEventListener
         }
     }
 
-    public void OnAccuracyChanged(Sensor sensor, SensorStatus accuracy) { }
+    public void OnAccuracyChanged(Sensor? sensor, SensorStatus accuracy) { }
 }
