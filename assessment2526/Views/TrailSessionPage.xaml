@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="assessment2526.Views.TrailSessionPage"
+             Title="Active Trail"
+             BackgroundColor="#0F0F13"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="5" HorizontalOptions="Center" Margin="0,20,0,0">
+            <Label x:Name="StatusLabel" Text="READY TO HIKE" TextColor="{StaticResource RefAccent}" FontAttributes="Bold" HorizontalOptions="Center" CharacterSpacing="2"/>
+            <Label x:Name="TimerLabel" Text="00:00:00" FontSize="54" TextColor="White" HorizontalOptions="Center" FontAttributes="Bold"/>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="*,*" Margin="0,30">
+            <VerticalStackLayout Grid.Row="0" Grid.Column="0" VerticalOptions="Center" Spacing="5">
+                <Label Text="👣 STEPS" TextColor="#B0FFFFFF" HorizontalOptions="Center" FontSize="12"/>
+                <Label x:Name="TrailStepsLabel" Text="0" FontSize="36" TextColor="White" HorizontalOptions="Center" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="0" Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                <Label Text="📏 DISTANCE" TextColor="#B0FFFFFF" HorizontalOptions="Center" FontSize="12"/>
+                <Label x:Name="DistanceLabel" Text="0.00 km" FontSize="36" TextColor="White" HorizontalOptions="Center" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" Grid.Column="0" VerticalOptions="Center" Spacing="5">
+                <Label Text="⛰️ ELEVATION" TextColor="#B0FFFFFF" HorizontalOptions="Center" FontSize="12"/>
+                <Label x:Name="ElevationLabel" Text="-- m" FontSize="36" TextColor="White" HorizontalOptions="Center" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                <Label Text="📍 START" TextColor="#B0FFFFFF" HorizontalOptions="Center" FontSize="12"/>
+                <Label x:Name="StartLocationLabel" Text="Not Set" FontSize="14" TextColor="White" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <Button Grid.Row="2" 
+                x:Name="ActionButton"
+                Text="START TRAIL" 
+                BackgroundColor="#2ECC71" 
+                TextColor="White"
+                HeightRequest="75"
+                CornerRadius="37"
+                FontAttributes="Bold"
+                FontSize="20"
+                Margin="0,0,0,20"
+                Clicked="OnActionClicked"/>
+    </Grid>
+</ContentPage>
