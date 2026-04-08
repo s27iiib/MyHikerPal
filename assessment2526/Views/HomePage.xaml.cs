@@ -8,12 +8,13 @@ public partial class HomePage : ContentPage
 {
     private readonly AuthService _authService;
     private readonly StepCounterService _stepService;
-
-    public HomePage(AuthService authService, StepCounterService stepService)
+    private readonly WaterService _waterService; 
+    public HomePage(AuthService authService, StepCounterService stepService, WaterService waterService)
     {
         InitializeComponent();
         _authService = authService;
         _stepService = stepService;
+        _waterService = waterService;
     }
 
     protected override void OnAppearing()
@@ -22,8 +23,12 @@ public partial class HomePage : ContentPage
         LoadUserGreeting();
         RefreshDashboard();
 
+
+        HomeWaterLabel.Text = $"{_waterService.GlassCount} Glasses";
+
         _stepService.TotalStepsChanged += OnTotalStepsChanged;
         _stepService.TrailDataUpdated += OnTrailDataUpdated;
+        _waterService.WaterChanged += OnWaterChanged; 
 
 #if ANDROID
         var androidSensor = new assessment2526.Platforms.Android.StepSensorImplementation(_stepService);
@@ -36,6 +41,15 @@ public partial class HomePage : ContentPage
         base.OnDisappearing();
         _stepService.TotalStepsChanged -= OnTotalStepsChanged;
         _stepService.TrailDataUpdated -= OnTrailDataUpdated;
+        _waterService.WaterChanged -= OnWaterChanged;
+    }
+
+    private void OnWaterChanged(object? sender, int count)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            HomeWaterLabel.Text = $"{count} Glasses";
+        });
     }
 
     private void OnTotalStepsChanged(object? sender, int steps)
@@ -94,8 +108,6 @@ public partial class HomePage : ContentPage
             WelcomeLabel.Text = "Welcome, Hiker!";
         }
     }
-
-
     private async void OnProfileClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("SettingsPage");
@@ -109,6 +121,11 @@ public partial class HomePage : ContentPage
     private async void OnHistoryClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("HistoryPage");
+    }
+
+    private async void OnWaterClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("WaterPage");
     }
 
     private async void OnTrailStatsClicked(object sender, EventArgs e)

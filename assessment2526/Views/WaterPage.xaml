@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="assessment2526.Views.WaterPage"
+             Title="Water Tracker"
+             BackgroundColor="#0F0F13">
+
+    <VerticalStackLayout Spacing="40" VerticalOptions="Center" Padding="30">
+
+        <Label Text="💧" FontSize="100" HorizontalOptions="Center"/>
+
+        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+            <Label Text="Daily Intake" TextColor="#B0FFFFFF" HorizontalOptions="Center" FontSize="18"/>
+            <Label x:Name="WaterLabel" Text="0 Glasses" FontSize="56" 
+                   FontAttributes="Bold" TextColor="{StaticResource RefAccent}" />
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout Spacing="50" HorizontalOptions="Center">
+            <Button Text="-" Clicked="OnRemoveClicked" FontSize="30" WidthRequest="80" HeightRequest="80" 
+                    CornerRadius="40" BackgroundColor="#25FFFFFF" TextColor="White"/>
+
+            <Button Text="+" Clicked="OnAddClicked" FontSize="30" WidthRequest="80" HeightRequest="80" 
+                    CornerRadius="40" BackgroundColor="{StaticResource RefAccent}" TextColor="White"/>
+        </HorizontalStackLayout>
+
+        <Button Text="Save to Cloud" Clicked="OnSaveClicked" 
+                BackgroundColor="#1E1E26" CornerRadius="15" HeightRequest="60" Margin="0,20,0,0"/>
+
+    </VerticalStackLayout>
+</ContentPage>

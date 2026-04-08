@@ -33,6 +33,8 @@ public static class MauiProgram
         builder.Services.AddTransient<TrailSessionPage>();
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<HistoryPage>();
+        builder.Services.AddSingleton<WaterService>();
+        builder.Services.AddTransient<WaterPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

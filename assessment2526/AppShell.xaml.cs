@@ -11,6 +11,7 @@ namespace assessment2526
             Routing.RegisterRoute("SettingsPage", typeof(SettingsPage));
             Routing.RegisterRoute("CompassPage", typeof(CompassPage));
             Routing.RegisterRoute("HistoryPage", typeof(HistoryPage));
+            Routing.RegisterRoute("WaterPage", typeof(WaterPage));
         }
     }
 }

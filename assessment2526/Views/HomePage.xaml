@@ -107,9 +107,12 @@
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="18"/>
                         </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnWaterClicked" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
                             <Label Text="💧" FontSize="26" HorizontalOptions="Center"/>
-                            <Label Text="Water" FontAttributes="Bold" TextColor="White" />
+                            <Label x:Name="HomeWaterLabel" Text="0 Glasses" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
 
