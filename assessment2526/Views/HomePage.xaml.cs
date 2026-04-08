@@ -90,12 +90,20 @@ public partial class HomePage : ContentPage
         }
     }
 
-    private async void OnProfileClicked(object? sender, EventArgs e) => await Navigation.PushAsync(new SettingsPage());
 
-    public async void OnCompassClicked(object? sender, EventArgs e) => await Navigation.PushAsync(new CompassPage());
+    private async void OnProfileClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("SettingsPage");
+    }
+
+    public async void OnCompassClicked(object? sender, EventArgs e)
+    {
+      
+        await Shell.Current.GoToAsync("CompassPage");
+    }
 
     private async void OnTrailStatsClicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new TrailSessionPage(_stepService, _authService));
+        await Shell.Current.GoToAsync("TrailSessionPage");
     }
 }

@@ -1,4 +1,5 @@
 using assessment2526.Services;
+using Microsoft.Maui.Storage;
 
 namespace assessment2526.Views;
 
@@ -6,10 +7,10 @@ public partial class SettingsPage : ContentPage
 {
     private readonly AuthService _authService;
 
-    public SettingsPage()
+    public SettingsPage(AuthService authService)
     {
         InitializeComponent();
-        _authService = new AuthService();
+        _authService = authService;
     }
 
     private async void OnUpdateNameClicked(object sender, EventArgs e)
@@ -21,6 +22,7 @@ public partial class SettingsPage : ContentPage
             {
                 await user.ChangeDisplayNameAsync(this.NewNameEntry.Text);
                 await DisplayAlert("Success", "Name updated!", "OK");
+                this.NewNameEntry.Text = string.Empty;
             }
             catch (Exception ex) { await DisplayAlert("Error", ex.Message, "OK"); }
         }
@@ -33,22 +35,28 @@ public partial class SettingsPage : ContentPage
         try
         {
             await _authService.LoginWithEmailAsync(user.Info.Email, this.CurrentPasswordEntry.Text);
+
             await user.ChangePasswordAsync(this.NewPasswordEntry.Text);
-            await DisplayAlert("Success", "Password changed!", "OK");
+
+            Preferences.Default.Set("SavedPassword", this.NewPasswordEntry.Text);
+
+            await DisplayAlert("Success", "Password changed and saved!", "OK");
+            this.CurrentPasswordEntry.Text = string.Empty;
+            this.NewPasswordEntry.Text = string.Empty;
         }
-        catch { await DisplayAlert("Error", "Auth failed.", "OK"); }
+        catch { await DisplayAlert("Error", "Authentication failed. Check current password.", "OK"); }
     }
 
     private async void OnLogoutClicked(object sender, EventArgs e)
     {
-        if (await DisplayAlert("Logout", "End session?", "Yes", "No"))
+        if (await DisplayAlert("Logout", "Are you sure you want to end your session?", "Yes", "No"))
         {
-            if (Application.Current?.Windows.Count > 0)
-                Application.Current.Windows[0].Page = new NavigationPage(new AuthPage());
+            _authService.SignOut();
+
+            await Shell.Current.GoToAsync("//AuthPage");
         }
     }
 
-    // --- DELETE LOGIC ---
 
     private void OnDeleteRequestClicked(object sender, EventArgs e)
     {
@@ -71,21 +79,24 @@ public partial class SettingsPage : ContentPage
         string pass = this.DeleteConfirmPasswordEntry.Text;
         if (string.IsNullOrEmpty(pass))
         {
-            await DisplayAlert("Wait", "Password required.", "OK");
+            await DisplayAlert("Wait", "Password required to delete account.", "OK");
             return;
         }
 
         try
         {
             await _authService.LoginWithEmailAsync(user.Info.Email, pass);
-            if (await DisplayAlert("Warning", "Delete permanently?", "Delete", "Cancel"))
+
+            if (await DisplayAlert("Warning", "This will permanently delete your hiker profile and all data. Proceed?", "Delete", "Cancel"))
             {
                 await user.DeleteAsync();
+
+                _authService.SignOut();
+
                 await DisplayAlert("Done", "Account deleted.", "OK");
-                if (Application.Current?.Windows.Count > 0)
-                    Application.Current.Windows[0].Page = new NavigationPage(new AuthPage());
+                await Shell.Current.GoToAsync("//AuthPage");
             }
         }
-        catch { await DisplayAlert("Failed", "Incorrect password.", "OK"); }
+        catch { await DisplayAlert("Failed", "Incorrect password. Deletion cancelled.", "OK"); }
     }
 }
