@@ -10,6 +10,7 @@ namespace assessment2526
             Routing.RegisterRoute(nameof(TrailSessionPage), typeof(TrailSessionPage));
             Routing.RegisterRoute("SettingsPage", typeof(SettingsPage));
             Routing.RegisterRoute("CompassPage", typeof(CompassPage));
+            Routing.RegisterRoute("HistoryPage", typeof(HistoryPage));
         }
     }
 }

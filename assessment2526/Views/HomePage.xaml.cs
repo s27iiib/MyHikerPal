@@ -42,9 +42,14 @@ public partial class HomePage : ContentPage
     {
         MainThread.BeginInvokeOnMainThread(() =>
         {
-            TotalStepsLabel.Text = steps.ToString("N0");
-            double progress = (double)steps / 10000;
-            StepProgressBar.Progress = Math.Min(1.0, progress);
+            if (TotalStepsLabel != null)
+                TotalStepsLabel.Text = steps.ToString("N0");
+
+            if (StepProgressBar != null)
+            {
+                double progress = (double)steps / 10000;
+                StepProgressBar.Progress = Math.Min(1.0, progress);
+            }
         });
     }
 
@@ -80,7 +85,7 @@ public partial class HomePage : ContentPage
     private void LoadUserGreeting()
     {
         var user = _authService.Client?.User;
-        if (user != null && !string.IsNullOrEmpty(user.Info.DisplayName))
+        if (user?.Info != null && !string.IsNullOrEmpty(user.Info.DisplayName))
         {
             WelcomeLabel.Text = $"Welcome, {user.Info.DisplayName}!";
         }
@@ -98,8 +103,12 @@ public partial class HomePage : ContentPage
 
     public async void OnCompassClicked(object? sender, EventArgs e)
     {
-      
         await Shell.Current.GoToAsync("CompassPage");
+    }
+
+    private async void OnHistoryClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("HistoryPage");
     }
 
     private async void OnTrailStatsClicked(object sender, EventArgs e)

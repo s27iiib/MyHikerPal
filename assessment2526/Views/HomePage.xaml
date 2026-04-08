@@ -55,7 +55,7 @@
                     <Grid ColumnDefinitions="*,*,*">
                         <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
                             <Label x:Name="HomeDistanceLabel" Text="---" FontSize="22" FontAttributes="Bold" TextColor="White"/>
-                            <Label Text="Miles" FontSize="12" TextColor="#B0FFFFFF"/>
+                            <Label Text="Km" FontSize="12" TextColor="#B0FFFFFF"/>
                         </VerticalStackLayout>
 
                         <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
@@ -71,18 +71,22 @@
                 </Border>
 
                 <Button Text="🚨 EMERGENCY SOS" 
-         BackgroundColor="#FF4444" 
-         TextColor="White" 
-         FontAttributes="Bold" 
-         CornerRadius="15" 
-         HeightRequest="60" 
-         Margin="0,10,0,0"/>
+                        BackgroundColor="#FF4444" 
+                        TextColor="White" 
+                        FontAttributes="Bold" 
+                        CornerRadius="15" 
+                        HeightRequest="60" 
+                        Margin="0,10,0,0"/>
 
                 <Grid ColumnDefinitions="*,*" RowDefinitions="130,130" ColumnSpacing="16" RowSpacing="16">
+
                     <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="18"/>
                         </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHistoryClicked" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
                             <Label Text="📜" FontSize="26" HorizontalOptions="Center"/>
                             <Label Text="History" FontAttributes="Bold" TextColor="White" />
@@ -122,9 +126,6 @@
                         </VerticalStackLayout>
                     </Border>
                 </Grid>
-
-               
-
 
             </VerticalStackLayout>
         </ScrollView>
