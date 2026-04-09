@@ -78,7 +78,7 @@
                         HeightRequest="60" 
                         Margin="0,10,0,0"/>
 
-                <Grid ColumnDefinitions="*,*" RowDefinitions="130,130" ColumnSpacing="16" RowSpacing="16">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="130,130,130" ColumnSpacing="16" RowSpacing="16">
 
                     <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
@@ -128,7 +128,23 @@
                             <Label Text="Compass" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
+
+                    <Border Grid.Row="2" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="18"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMoreClicked" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
+                            <Label Text="⋯" FontSize="26" HorizontalOptions="Center" TextColor="{StaticResource RefAccent}"/>
+                            <Label Text="More" FontAttributes="Bold" TextColor="White" />
+                        </VerticalStackLayout>
+                    </Border>
+
                 </Grid>
+
+                <BoxView HeightRequest="20" Color="Transparent" />
 
             </VerticalStackLayout>
         </ScrollView>

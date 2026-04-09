@@ -132,4 +132,9 @@ public partial class HomePage : ContentPage
     {
         await Shell.Current.GoToAsync("TrailSessionPage");
     }
+
+    private async void OnMoreClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushModalAsync(new MorePage());
+    }
 }

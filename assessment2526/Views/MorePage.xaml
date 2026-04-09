@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="assessment2526.Views.MorePage"
+             Title="Utilities"
+             BackgroundColor="#0F0F13">
+
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+        <Label Text="TRAIL UTILITIES" FontSize="22" FontAttributes="Bold" 
+               TextColor="White" HorizontalOptions="Center" Margin="0,0,0,20" CharacterSpacing="2"/>
+
+        <Border BackgroundColor="#1A1A1A" Padding="15" StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15"/>
+            </Border.StrokeShape>
+            <HorizontalStackLayout Spacing="20">
+                <Label Text="🔦" FontSize="24" VerticalOptions="Center"/>
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="Flashlight" TextColor="White" FontAttributes="Bold"/>
+                    <Button x:Name="TorchBtn" Text="TURN ON" Clicked="OnFlashlightClicked" 
+                            BackgroundColor="{StaticResource RefAccent}" TextColor="Black" 
+                            HeightRequest="35" WidthRequest="120" CornerRadius="10" Margin="0,5,0,0"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="#1A1A1A" Padding="15" StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15"/>
+            </Border.StrokeShape>
+            <HorizontalStackLayout Spacing="20">
+                <Label Text="📳" FontSize="24" VerticalOptions="Center"/>
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="Haptic Feedback" TextColor="White" FontAttributes="Bold"/>
+                    <Button Text="TEST VIBRATE" Clicked="OnVibrateClicked" 
+                            BackgroundColor="#333" TextColor="White" 
+                            HeightRequest="35" WidthRequest="120" CornerRadius="10" Margin="0,5,0,0"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <Button Text="CLOSE" Clicked="OnBackClicked" BackgroundColor="Transparent" 
+                TextColor="Gray" HorizontalOptions="Center" Margin="0,30,0,0"/>
+    </VerticalStackLayout>
+</ContentPage>
