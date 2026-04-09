@@ -3,73 +3,60 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="assessment2526.Views.CameraPage"
-             Title="Hiker Cam"
-             BackgroundColor="Black">
+             BackgroundColor="Black"
+             NavigationPage.HasNavigationBar="False">
 
-    <Grid RowDefinitions="Auto, *, Auto">
+    <Grid RowDefinitions="70, *, 140">
 
-        <BoxView Grid.Row="0" Color="#1A1A1A" HeightRequest="70" />
-
-        <Grid Grid.Row="0" ColumnDefinitions="*, *" Padding="15">
-
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Padding="20,10,20,0" BackgroundColor="Black">
             <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
-
-                <Ellipse x:Name="FlashIndicator"
-                         WidthRequest="12"
-                         HeightRequest="12"
-                         Fill="Orange"
-                         IsVisible="False"
-                         VerticalOptions="Center" />
-
-                <Button x:Name="FlashBtn"
-                        Text="⚡ Auto"
-                        Clicked="OnFlashClicked"
-                        BackgroundColor="#333333"
-                        TextColor="White"
-                        FontSize="12"
-                        HeightRequest="40"
-                        WidthRequest="90"
-                        CornerRadius="20" />
+                <Button x:Name="FlashBtn" Text="⚡ OFF" Clicked="OnFlashClicked"
+                        BackgroundColor="#222" TextColor="White" FontSize="11"
+                        HeightRequest="36" WidthRequest="90" CornerRadius="18" />
+                <Ellipse x:Name="FlashIndicator" WidthRequest="8" HeightRequest="8"
+                         Fill="Lime" IsVisible="False" VerticalOptions="Center" />
             </HorizontalStackLayout>
 
-            <ImageButton Grid.Column="1"
-                         Source="camera_24.png" 
-                         HeightRequest="40" 
-                         WidthRequest="40"
-                         Clicked="OnSwitchCameraClicked"
-                         HorizontalOptions="End"
-                         BackgroundColor="Transparent">
-                <ImageButton.Shadow>
-                    <Shadow Brush="Black" Offset="2,2" Radius="5" />
-                </ImageButton.Shadow>
-            </ImageButton>
+            <Button Grid.Column="1" Text="⟳" FontSize="32" FontAttributes="Bold"
+                    HeightRequest="48" WidthRequest="48" Clicked="OnSwitchCameraClicked"
+                    BackgroundColor="#222" TextColor="White" CornerRadius="24"
+                    Padding="0,-4,0,0" VerticalOptions="Center"/>
         </Grid>
 
-        <toolkit:CameraView x:Name="HikerCam"
-                            Grid.Row="1"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Fill" />
+        <toolkit:CameraView x:Name="HikerCam" Grid.Row="1" HorizontalOptions="Fill" VerticalOptions="Fill" />
 
-        <VerticalStackLayout Grid.Row="2" 
-                             Padding="25" 
-                             BackgroundColor="#1A1A1A" 
-                             Spacing="10">
+        <Grid Grid.Row="2" BackgroundColor="Black" ColumnDefinitions="*, *, *" Padding="20,0,20,10">
 
-            <Button Text="📸 CAPTURE PHOTO"
-                    Clicked="OnCaptureClicked"
-                    BackgroundColor="DarkGreen"
-                    TextColor="White"
-                    HeightRequest="60"
-                    FontSize="18"
-                    FontAttributes="Bold"
-                    CornerRadius="12"
-                    ZIndex="1" />
+            <Border Grid.Column="0" HeightRequest="55" WidthRequest="55" 
+                    BackgroundColor="#111" HorizontalOptions="Center" VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnGalleryClicked" />
+                </Border.GestureRecognizers>
+                <Image x:Name="GalleryThumbnail" Aspect="AspectFill" Source="photo_placeholder.png"/>
+            </Border>
 
-            <Label Text="Capture the trail ahead" 
-                   TextColor="Gray" 
-                   HorizontalOptions="Center" 
-                   FontSize="12" />
-        </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                <Border HeightRequest="75" WidthRequest="75" BackgroundColor="White" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="37.5"/>
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCaptureClicked" />
+                    </Border.GestureRecognizers>
+                    <Border Margin="5" BackgroundColor="Transparent" Stroke="Black" StrokeThickness="1.5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="32"/>
+                        </Border.StrokeShape>
+                    </Border>
+                </Border>
+                <Label Text="CAPTURE" TextColor="#888" HorizontalOptions="Center" FontSize="10" 
+                       CharacterSpacing="1" FontAttributes="Bold" />
+            </VerticalStackLayout>
 
+            
+        </Grid>
     </Grid>
 </ContentPage>

@@ -1,7 +1,7 @@
-using CommunityToolkit.Maui.Views;
+using assessment2526.Models;
 using CommunityToolkit.Maui.Core;
-using System.Threading;
-using CommunityToolkit.Maui.Core.Primitives; 
+using CommunityToolkit.Maui.Core.Primitives;
+using CommunityToolkit.Maui.Views;
 
 namespace assessment2526.Views;
 
@@ -12,45 +12,90 @@ public partial class CameraPage : ContentPage
         InitializeComponent();
     }
 
-    private async void OnSwitchCameraClicked(object sender, EventArgs e)
+    protected override void OnAppearing()
     {
-        var allCameras = await HikerCam.GetAvailableCameras(CancellationToken.None);
+        base.OnAppearing();
+        HikerCam.MediaCaptured += OnMediaCaptured;
+    }
 
-        if (HikerCam.SelectedCamera?.Position == CameraPosition.Front)
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        HikerCam.MediaCaptured -= OnMediaCaptured;
+    }
+
+    private void OnFlashClicked(object sender, EventArgs e)
+    {
+        HikerCam.CameraFlashMode = HikerCam.CameraFlashMode == CameraFlashMode.Off ? CameraFlashMode.On : CameraFlashMode.Off;
+
+        if (HikerCam.CameraFlashMode == CameraFlashMode.On)
         {
-            HikerCam.SelectedCamera = allCameras
-                .FirstOrDefault(c => c.Position == CameraPosition.Rear);
+            FlashBtn.Text = "⚡ ON";
+            FlashBtn.BackgroundColor = Color.FromArgb("#444");
+            FlashIndicator.IsVisible = true;
+            FlashIndicator.Fill = Colors.Lime;
         }
         else
         {
-            HikerCam.SelectedCamera = allCameras
-                .FirstOrDefault(c => c.Position == CameraPosition.Front);
+            FlashBtn.Text = "⚡ OFF";
+            FlashBtn.BackgroundColor = Color.FromArgb("#222");
+            FlashIndicator.IsVisible = false;
         }
+    }
+
+    private async void OnSwitchCameraClicked(object sender, EventArgs e)
+    {
+        var allCameras = await HikerCam.GetAvailableCameras(CancellationToken.None);
+        HikerCam.SelectedCamera = HikerCam.SelectedCamera?.Position == CameraPosition.Front
+            ? allCameras.FirstOrDefault(c => c.Position == CameraPosition.Rear)
+            : allCameras.FirstOrDefault(c => c.Position == CameraPosition.Front);
+    }
+
+    private async void OnGalleryClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("GalleryPage");
     }
 
     private async void OnCaptureClicked(object sender, EventArgs e)
     {
         try
         {
-            await HikerCam.CaptureImage(CancellationToken.None);
+            if (sender is VisualElement shutter)
+            {
+                await shutter.ScaleTo(0.9, 50);
+                await shutter.ScaleTo(1.0, 50);
+            }
 
-            await DisplayAlert("Success", "Photo Captured!", "OK");
+            await HikerCam.CaptureImage(CancellationToken.None);
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Error", $"Capture failed: {ex.Message}", "OK");
+            await DisplayAlert("Error", ex.Message, "OK");
         }
     }
-    private void OnFlashClicked(object sender, EventArgs e)
-    {
-        HikerCam.CameraFlashMode = HikerCam.CameraFlashMode switch
-        {
-            CameraFlashMode.Off => CameraFlashMode.On,
-            CameraFlashMode.On => CameraFlashMode.Auto,
-            _ => CameraFlashMode.Off
-        };
 
-        FlashBtn.Text = $"⚡ {HikerCam.CameraFlashMode}";
-        FlashIndicator.IsVisible = (HikerCam.CameraFlashMode == CameraFlashMode.On);
+    private async void OnMediaCaptured(object? sender, MediaCapturedEventArgs e)
+    {
+        if (e.Media == null) return;
+
+        string fileName = $"trail_{DateTime.Now:yyyyMMdd_HHmmss}.jpg";
+        string localPath = Path.Combine(FileSystem.AppDataDirectory, fileName);
+
+        using (FileStream localFileStream = File.Create(localPath))
+        {
+            await e.Media.CopyToAsync(localFileStream);
+        }
+
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            GalleryPage.CapturedPhotos.Insert(0, new TrailPhoto
+            {
+                FilePath = localPath,
+                DateTaken = DateTime.Now
+            });
+
+            GalleryThumbnail.Source = ImageSource.FromFile(localPath);
+        });
     }
 }
