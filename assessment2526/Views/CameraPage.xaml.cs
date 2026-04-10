@@ -3,6 +3,7 @@ using assessment2526.Services;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Core.Primitives;
 using CommunityToolkit.Maui.Views;
+using SkiaSharp;
 
 namespace assessment2526.Views;
 
@@ -22,27 +23,14 @@ public partial class CameraPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
-
         HikerCam.MediaCaptured -= OnMediaCaptured;
     }
 
     private void OnFlashClicked(object sender, EventArgs e)
     {
         HikerCam.CameraFlashMode = HikerCam.CameraFlashMode == CameraFlashMode.Off ? CameraFlashMode.On : CameraFlashMode.Off;
-
-        if (HikerCam.CameraFlashMode == CameraFlashMode.On)
-        {
-            FlashBtn.Text = "⚡ ON";
-            FlashBtn.BackgroundColor = Color.FromArgb("#444");
-            FlashIndicator.IsVisible = true;
-            FlashIndicator.Fill = Colors.Lime;
-        }
-        else
-        {
-            FlashBtn.Text = "⚡ OFF";
-            FlashBtn.BackgroundColor = Color.FromArgb("#222");
-            FlashIndicator.IsVisible = false;
-        }
+        FlashBtn.Text = HikerCam.CameraFlashMode == CameraFlashMode.On ? "⚡ ON" : "⚡ OFF";
+        FlashBtn.BackgroundColor = HikerCam.CameraFlashMode == CameraFlashMode.On ? Color.FromArgb("#444") : Color.FromArgb("#222");
     }
 
     private async void OnSwitchCameraClicked(object sender, EventArgs e)
@@ -67,7 +55,6 @@ public partial class CameraPage : ContentPage
                 await shutter.ScaleTo(0.9, 50);
                 await shutter.ScaleTo(1.0, 50);
             }
-
             await HikerCam.CaptureImage(CancellationToken.None);
         }
         catch (Exception ex)
@@ -82,25 +69,38 @@ public partial class CameraPage : ContentPage
 
         string fileName = $"trail_{DateTime.Now:yyyyMMdd_HHmmss}.jpg";
         string localPath = Path.Combine(FileSystem.AppDataDirectory, fileName);
-        using (var fs = File.Create(localPath)) await e.Media.CopyToAsync(fs);
 
-        var newPhoto = new TrailPhoto { FilePath = localPath, DateTaken = DateTime.Now };
-
-        MainThread.BeginInvokeOnMainThread(() => {
-            GalleryPage.CapturedPhotos.Insert(0, newPhoto);
-            GalleryThumbnail.Source = ImageSource.FromFile(localPath);
-        });
-
-        Task.Run(async () => {
-            try
+        try
+        {
+            using (var fs = File.Create(localPath))
             {
-                var dbService = new FirebaseDbService();
-                string cloudUrl = await dbService.UploadPhotoAsync(localPath);
-                newPhoto.FirebaseUrl = cloudUrl;
-
-                await dbService.SavePhotoRecordAsync(newPhoto, "Hiker_User_1");
+                await e.Media.CopyToAsync(fs);
             }
-            catch (Exception) { /* Hiker is likely offline/no signal */ }
-        });
+
+            var processor = new ImageProcessorService();
+            string stampedPath = await processor.ImprintMetadataAsync(localPath);
+
+            var newPhoto = new TrailPhoto { FilePath = stampedPath, DateTaken = DateTime.Now };
+
+            MainThread.BeginInvokeOnMainThread(() => {
+                GalleryPage.CapturedPhotos.Insert(0, newPhoto);
+                GalleryThumbnail.Source = ImageSource.FromFile(stampedPath);
+            });
+
+            _ = Task.Run(async () => {
+                try
+                {
+                    var dbService = new FirebaseDbService();
+                    string cloudUrl = await dbService.UploadPhotoAsync(stampedPath);
+                    newPhoto.FirebaseUrl = cloudUrl;
+                    await dbService.SavePhotoRecordAsync(newPhoto, "Hiker_User_1");
+                }
+                catch { }
+            });
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
     }
 }
