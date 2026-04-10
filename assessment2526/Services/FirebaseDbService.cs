@@ -1,5 +1,6 @@
 ﻿using Firebase.Database;
 using Firebase.Database.Query;
+using Firebase.Storage;
 using assessment2526.Models;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,9 @@ namespace assessment2526.Services;
 public class FirebaseDbService
 {
     private readonly string _baseUrl = "https://hiking-app-91304-default-rtdb.europe-west1.firebasedatabase.app/";
+
+    private readonly string _storageBucket = "hiking-app-91304.appspot.com";
+
     private readonly FirebaseClient _client;
 
     public FirebaseDbService()
@@ -17,6 +21,27 @@ public class FirebaseDbService
         _client = new FirebaseClient(_baseUrl);
     }
 
+    public async Task<string> UploadPhotoAsync(string localPath)
+    {
+        try
+        {
+            using var stream = File.OpenRead(localPath);
+            var fileName = Path.GetFileName(localPath);
+
+            var task = new FirebaseStorage(_storageBucket)
+                .Child("TrailPhotos")
+                .Child(fileName)
+                .PutAsync(stream);
+
+            // Wait for upload and return the permanent URL
+            string downloadUrl = await task;
+            return downloadUrl;
+        }
+        catch (Exception)
+        {
+            return string.Empty;
+        }
+    }
     public async Task SaveTrailAsync(TrailSession session)
     {
         await _client
@@ -36,7 +61,6 @@ public class FirebaseDbService
                 .Select(item => new TrailSession
                 {
                     FirebaseKey = item.Key,
-
                     Id = item.Object.Id,
                     UserId = item.Object.UserId,
                     Date = item.Object.Date,
@@ -52,7 +76,7 @@ public class FirebaseDbService
         }
         catch
         {
-            return new List<TrailSession>(); 
+            return new List<TrailSession>();
         }
     }
 
@@ -70,5 +94,12 @@ public class FirebaseDbService
         {
             return false;
         }
+    }
+    public async Task SavePhotoRecordAsync(TrailPhoto photo, string userId)
+    {
+        await _client
+            .Child("UserPhotos")
+            .Child(userId)
+            .PostAsync(photo);
     }
 }

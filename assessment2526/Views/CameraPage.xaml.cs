@@ -1,4 +1,5 @@
 using assessment2526.Models;
+using assessment2526.Services;
 using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Core.Primitives;
 using CommunityToolkit.Maui.Views;
@@ -81,21 +82,25 @@ public partial class CameraPage : ContentPage
 
         string fileName = $"trail_{DateTime.Now:yyyyMMdd_HHmmss}.jpg";
         string localPath = Path.Combine(FileSystem.AppDataDirectory, fileName);
+        using (var fs = File.Create(localPath)) await e.Media.CopyToAsync(fs);
 
-        using (FileStream localFileStream = File.Create(localPath))
-        {
-            await e.Media.CopyToAsync(localFileStream);
-        }
+        var newPhoto = new TrailPhoto { FilePath = localPath, DateTaken = DateTime.Now };
 
-        MainThread.BeginInvokeOnMainThread(() =>
-        {
-            GalleryPage.CapturedPhotos.Insert(0, new TrailPhoto
-            {
-                FilePath = localPath,
-                DateTaken = DateTime.Now
-            });
-
+        MainThread.BeginInvokeOnMainThread(() => {
+            GalleryPage.CapturedPhotos.Insert(0, newPhoto);
             GalleryThumbnail.Source = ImageSource.FromFile(localPath);
+        });
+
+        Task.Run(async () => {
+            try
+            {
+                var dbService = new FirebaseDbService();
+                string cloudUrl = await dbService.UploadPhotoAsync(localPath);
+                newPhoto.FirebaseUrl = cloudUrl;
+
+                await dbService.SavePhotoRecordAsync(newPhoto, "Hiker_User_1");
+            }
+            catch (Exception) { /* Hiker is likely offline/no signal */ }
         });
     }
 }
