@@ -14,6 +14,7 @@ namespace assessment2526
             Routing.RegisterRoute("WaterPage", typeof(WaterPage));
             Routing.RegisterRoute("GalleryPage", typeof(assessment2526.Views.GalleryPage));
             Routing.RegisterRoute("MorePage", typeof(Views.MorePage));
+            Routing.RegisterRoute("PhotoDetailPage", typeof(Views.PhotoDetailPage));
         }
     }
 }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="assessment2526.Views.PhotoDetailPage"
+             BackgroundColor="Black"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Grid Grid.Row="0" Padding="15" ColumnDefinitions="Auto, *">
+            <Button Text="✕" Clicked="OnBackClicked" BackgroundColor="Transparent" 
+                    FontSize="24" TextColor="White" HorizontalOptions="Start"/>
+            <Label x:Name="DateLabel" Grid.Column="1" Text="Photo Detail" 
+                   VerticalOptions="Center" HorizontalOptions="Center" TextColor="Gray"/>
+        </Grid>
+
+        <ScrollView Grid.Row="1" x:Name="ImageScroll" Orientation="Both">
+            <Grid VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand">
+                <Image x:Name="BigImage" 
+               Aspect="AspectFit"
+               WidthRequest="{Binding Source={x:Reference ImageScroll}, Path=Width}"
+               HeightRequest="{Binding Source={x:Reference ImageScroll}, Path=Height}"
+               HorizontalOptions="Center" 
+               VerticalOptions="Center" />
+            </Grid>
+        </ScrollView>
+
+        <Border Grid.Row="2" BackgroundColor="#1A1A1A" Padding="20" StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20,20,0,0"/>
+            </Border.StrokeShape>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="50">
+                <Button Text="🗑️ DELETE" Clicked="OnDeleteClicked" 
+                        BackgroundColor="#442222" TextColor="#FF6666" 
+                        CornerRadius="10" WidthRequest="140"/>
+                <Button Text="📤 SHARE" Clicked="OnShareClicked" 
+                        BackgroundColor="#222" TextColor="White" 
+                        CornerRadius="10" WidthRequest="140"/>
+            </HorizontalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

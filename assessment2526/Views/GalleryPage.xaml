@@ -8,7 +8,7 @@
     <Grid RowDefinitions="Auto, *">
 
         <Grid Grid.Row="0" Padding="20,20,20,10" ColumnDefinitions="Auto, *">
-            
+            <Button Text="←" Clicked="OnBackClicked" BackgroundColor="Transparent" TextColor="White" FontSize="20" HorizontalOptions="Start"/>
             <Label Grid.Column="1" Text="MY TRAIL PHOTOS" VerticalOptions="Center" 
                    HorizontalOptions="Center" FontAttributes="Bold" TextColor="White" CharacterSpacing="2"/>
         </Grid>
@@ -22,14 +22,19 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid Padding="1">
-                        <Image Source="{Binding FilePath}" 
-                               Aspect="AspectFill" 
-                               HeightRequest="130" 
-                               WidthRequest="130">
-                            <Image.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPhotoTapped" />
-                            </Image.GestureRecognizers>
-                        </Image>
+                        <Border StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <Rectangle />
+                            </Border.StrokeShape>
+                            <Image Source="{Binding FilePath}" 
+                                   Aspect="AspectFill" 
+                                   HeightRequest="130" 
+                                   WidthRequest="130">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnPhotoTapped" />
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Border>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

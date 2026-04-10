@@ -7,4 +7,6 @@ public class TrailPhoto
     public DateTime DateTaken { get; set; }
 
     public bool IsSynced => !string.IsNullOrEmpty(FirebaseUrl);
+    
+    public string DisplayPath => File.Exists(FilePath) ? FilePath : FirebaseUrl;
 }

@@ -102,4 +102,32 @@ public class FirebaseDbService
             .Child(userId)
             .PostAsync(photo);
     }
+    public async Task<bool> DeletePhotoAsync(TrailPhoto photo, string userId)
+    {
+        try
+        {
+            var records = await _client
+                .Child("UserPhotos")
+                .Child(userId)
+                .OnceAsync<TrailPhoto>();
+
+            var recordToDelete = records.FirstOrDefault(r => r.Object.FirebaseUrl == photo.FirebaseUrl);
+
+            if (recordToDelete != null)
+            {
+                await _client
+                    .Child("UserPhotos")
+                    .Child(userId)
+                    .Child(recordToDelete.Key)
+                    .DeleteAsync();
+
+                return true;
+            }
+            return false;
+        }
+        catch
+        {
+            return false;
+        }
+    }
 }
