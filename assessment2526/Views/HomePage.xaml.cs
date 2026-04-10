@@ -31,7 +31,6 @@ public partial class HomePage : ContentPage
         _stepService.TotalStepsChanged += OnTotalStepsChanged;
         _stepService.TrailDataUpdated += OnTrailDataUpdated;
         _waterService.WaterChanged += OnWaterChanged;
-
 #if ANDROID
         var androidSensor = new assessment2526.Platforms.Android.StepSensorImplementation(_stepService);
         androidSensor.Start();
@@ -69,32 +68,65 @@ public partial class HomePage : ContentPage
 
     private async Task TriggerSOSSequence()
     {
+        var status = await Permissions.CheckStatusAsync<Permissions.Sms>();
+        if (status != PermissionStatus.Granted)
+        {
+            status = await Permissions.RequestAsync<Permissions.Sms>();
+        }
+
+        if (status != PermissionStatus.Granted)
+        {
+            await DisplayAlert("Permission Denied", "Cannot auto-send SOS without SMS permission.", "OK");
+            return;
+        }
+
         Vibration.Default.Vibrate(TimeSpan.FromSeconds(1));
 
         var loc = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(5)));
-        string lat = loc?.Latitude.ToString("F4") ?? "0";
-        string lon = loc?.Longitude.ToString("F4") ?? "0";
-        string googleMapsLink = $"http://maps.google.com/?q={lat},{lon}";
+        string mapsLink = loc != null ? $"https://www.google.com/maps?q={loc.Latitude},{loc.Longitude}" : "Location unavailable";
 
+        string phone = "07123456789";
+
+        string msg1 = $"EMERGENCY SOS: My location is {mapsLink}";
+        string msg2 = "HELP!!!";
+
+        SendSilentSms(msg1, phone);
+
+        await Task.Delay(1000);
+
+        SendSilentSms(msg2, phone);
+
+        _ = Task.Run(async () => { while (true) await PlayMorseSOS(); });
+
+        await DisplayAlert("SOS ACTIVATED", "Both emergency messages have been sent.", "OK");
+    }
+
+    private void SendSilentSms(string message, string phoneNumber)
+    {
+#if ANDROID
         try
         {
-            await Sms.Default.ComposeAsync(new SmsMessage(
-                $"EMERGENCY: I need help! My trail location: {googleMapsLink}", "07555776498"));
-        }
-        catch (FeatureNotSupportedException)
-        {
-            await DisplayAlert("Error", "SMS is not supported on this device.", "OK");
-        }
+            var context = Android.App.Application.Context;
+            var smsManager = context.GetSystemService(Java.Lang.Class.FromType(typeof(Android.Telephony.SmsManager))) as Android.Telephony.SmsManager;
 
-        _ = Task.Run(async () =>
-        {
-            while (true)
+            if (smsManager != null)
             {
-                await PlayMorseSOS();
+                smsManager.SendTextMessage(phoneNumber, null, message, null, null);
+                System.Diagnostics.Debug.WriteLine($"Sent: {message}");
             }
-        });
-
-        await DisplayAlert("SOS SENT", "Emergency beacon activated and location prepared.", "OK");
+            else
+            {
+                Sms.Default.ComposeAsync(new SmsMessage(message, phoneNumber));
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Auto-send failed: {ex.Message}");
+            Sms.Default.ComposeAsync(new SmsMessage(message, phoneNumber));
+        }
+#else
+    Sms.Default.ComposeAsync(new SmsMessage(message, phoneNumber));
+#endif
     }
 
     private async Task PlayMorseSOS()
@@ -106,7 +138,7 @@ public partial class HomePage : ContentPage
         for (int i = 0; i < 3; i++) await PulseFlash(dash);
         await Task.Delay(dot);
         for (int i = 0; i < 3; i++) await PulseFlash(dot);
-        await Task.Delay(2000);
+        await Task.Delay(2000); 
     }
 
     private async Task PulseFlash(int duration)
