@@ -28,13 +28,11 @@ public partial class GalleryPage : ContentPage
 
         if (selectedPhoto != null)
         {
-            // Prepare the photo to be sent to the Detail Page
             var navigationParameter = new Dictionary<string, object>
             {
                 { "SelectedPhoto", selectedPhoto }
             };
 
-            // Navigate to the PhotoDetailPage we created
             await Shell.Current.GoToAsync("PhotoDetailPage", navigationParameter);
         }
     }

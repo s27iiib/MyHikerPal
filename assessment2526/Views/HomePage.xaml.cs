@@ -1,5 +1,7 @@
 using assessment2526.Services;
 using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace assessment2526.Views;
 
@@ -8,7 +10,9 @@ public partial class HomePage : ContentPage
 {
     private readonly AuthService _authService;
     private readonly StepCounterService _stepService;
-    private readonly WaterService _waterService; 
+    private readonly WaterService _waterService;
+    private CancellationTokenSource _sosCts;
+
     public HomePage(AuthService authService, StepCounterService stepService, WaterService waterService)
     {
         InitializeComponent();
@@ -22,13 +26,11 @@ public partial class HomePage : ContentPage
         base.OnAppearing();
         LoadUserGreeting();
         RefreshDashboard();
-
-
         HomeWaterLabel.Text = $"{_waterService.GlassCount} Glasses";
 
         _stepService.TotalStepsChanged += OnTotalStepsChanged;
         _stepService.TrailDataUpdated += OnTrailDataUpdated;
-        _waterService.WaterChanged += OnWaterChanged; 
+        _waterService.WaterChanged += OnWaterChanged;
 
 #if ANDROID
         var androidSensor = new assessment2526.Platforms.Android.StepSensorImplementation(_stepService);
@@ -42,35 +44,98 @@ public partial class HomePage : ContentPage
         _stepService.TotalStepsChanged -= OnTotalStepsChanged;
         _stepService.TrailDataUpdated -= OnTrailDataUpdated;
         _waterService.WaterChanged -= OnWaterChanged;
+        _sosCts?.Cancel();
+    }
+
+    private async void OnSOSPressed(object sender, EventArgs e)
+    {
+        _sosCts = new CancellationTokenSource();
+        try
+        {
+            await SOSBtn.ScaleTo(0.95, 3000);
+            if (!_sosCts.Token.IsCancellationRequested)
+            {
+                await TriggerSOSSequence();
+            }
+        }
+        catch (Exception) { }
+    }
+
+    private void OnSOSReleased(object sender, EventArgs e)
+    {
+        _sosCts?.Cancel();
+        SOSBtn.ScaleTo(1.0, 100);
+    }
+
+    private async Task TriggerSOSSequence()
+    {
+        Vibration.Default.Vibrate(TimeSpan.FromSeconds(1));
+
+        var loc = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(5)));
+        string lat = loc?.Latitude.ToString("F4") ?? "0";
+        string lon = loc?.Longitude.ToString("F4") ?? "0";
+        string googleMapsLink = $"http://maps.google.com/?q={lat},{lon}";
+
+        try
+        {
+            await Sms.Default.ComposeAsync(new SmsMessage(
+                $"EMERGENCY: I need help! My trail location: {googleMapsLink}", "07555776498"));
+        }
+        catch (FeatureNotSupportedException)
+        {
+            await DisplayAlert("Error", "SMS is not supported on this device.", "OK");
+        }
+
+        _ = Task.Run(async () =>
+        {
+            while (true)
+            {
+                await PlayMorseSOS();
+            }
+        });
+
+        await DisplayAlert("SOS SENT", "Emergency beacon activated and location prepared.", "OK");
+    }
+
+    private async Task PlayMorseSOS()
+    {
+        int dot = 200;
+        int dash = 600;
+        for (int i = 0; i < 3; i++) await PulseFlash(dot);
+        await Task.Delay(dot);
+        for (int i = 0; i < 3; i++) await PulseFlash(dash);
+        await Task.Delay(dot);
+        for (int i = 0; i < 3; i++) await PulseFlash(dot);
+        await Task.Delay(2000);
+    }
+
+    private async Task PulseFlash(int duration)
+    {
+        try
+        {
+            await Flashlight.Default.TurnOnAsync();
+            await Task.Delay(duration);
+            await Flashlight.Default.TurnOffAsync();
+            await Task.Delay(200);
+        }
+        catch { }
     }
 
     private void OnWaterChanged(object? sender, int count)
     {
-        MainThread.BeginInvokeOnMainThread(() =>
-        {
-            HomeWaterLabel.Text = $"{count} Glasses";
-        });
+        MainThread.BeginInvokeOnMainThread(() => { HomeWaterLabel.Text = $"{count} Glasses"; });
     }
 
     private void OnTotalStepsChanged(object? sender, int steps)
     {
         MainThread.BeginInvokeOnMainThread(() =>
         {
-            if (TotalStepsLabel != null)
-                TotalStepsLabel.Text = steps.ToString("N0");
-
-            if (StepProgressBar != null)
-            {
-                double progress = (double)steps / 10000;
-                StepProgressBar.Progress = Math.Min(1.0, progress);
-            }
+            if (TotalStepsLabel != null) TotalStepsLabel.Text = steps.ToString("N0");
+            if (StepProgressBar != null) StepProgressBar.Progress = Math.Min(1.0, (double)steps / 10000);
         });
     }
 
-    private void OnTrailDataUpdated(object? sender, EventArgs e)
-    {
-        MainThread.BeginInvokeOnMainThread(() => RefreshDashboard());
-    }
+    private void OnTrailDataUpdated(object? sender, EventArgs e) => MainThread.BeginInvokeOnMainThread(() => RefreshDashboard());
 
     private void RefreshDashboard()
     {
@@ -87,11 +152,8 @@ public partial class HomePage : ContentPage
             HomeDistanceLabel.Text = "---";
             HomeTimeLabel.Text = "START";
             HomeTrailStepsLabel.Text = "---";
-
             if (Application.Current != null && Application.Current.Resources.TryGetValue("RefAccent", out var color))
-            {
                 HomeTimeLabel.TextColor = (Color)color;
-            }
             HomeStatusLabel.Text = "TRAIL";
         }
     }
@@ -99,42 +161,14 @@ public partial class HomePage : ContentPage
     private void LoadUserGreeting()
     {
         var user = _authService.Client?.User;
-        if (user?.Info != null && !string.IsNullOrEmpty(user.Info.DisplayName))
-        {
-            WelcomeLabel.Text = $"Welcome, {user.Info.DisplayName}!";
-        }
-        else
-        {
-            WelcomeLabel.Text = "Welcome, Hiker!";
-        }
-    }
-    private async void OnProfileClicked(object? sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync("SettingsPage");
+        WelcomeLabel.Text = (user?.Info != null && !string.IsNullOrEmpty(user.Info.DisplayName))
+            ? $"Welcome, {user.Info.DisplayName}!" : "Welcome, Hiker!";
     }
 
-    public async void OnCompassClicked(object? sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync("CompassPage");
-    }
-
-    private async void OnHistoryClicked(object? sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync("HistoryPage");
-    }
-
-    private async void OnWaterClicked(object? sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync("WaterPage");
-    }
-
-    private async void OnTrailStatsClicked(object sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync("TrailSessionPage");
-    }
-
-    private async void OnMoreClicked(object sender, EventArgs e)
-    {
-        await Navigation.PushModalAsync(new MorePage());
-    }
+    private async void OnProfileClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("SettingsPage");
+    public async void OnCompassClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("CompassPage");
+    private async void OnHistoryClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("HistoryPage");
+    private async void OnWaterClicked(object? sender, EventArgs e) => await Shell.Current.GoToAsync("WaterPage");
+    private async void OnTrailStatsClicked(object sender, EventArgs e) => await Shell.Current.GoToAsync("TrailSessionPage");
+    private async void OnMoreClicked(object sender, EventArgs e) => await Navigation.PushModalAsync(new MorePage());
 }

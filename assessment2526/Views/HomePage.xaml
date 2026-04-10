@@ -70,16 +70,18 @@
                     </Grid>
                 </Border>
 
-                <Button Text="🚨 EMERGENCY SOS" 
+                <Button x:Name="SOSBtn"
+                        Text="🚨 EMERGENCY SOS" 
                         BackgroundColor="#FF4444" 
                         TextColor="White" 
                         FontAttributes="Bold" 
                         CornerRadius="15" 
                         HeightRequest="60" 
-                        Margin="0,10,0,0"/>
+                        Margin="0,10,0,0"
+                        Pressed="OnSOSPressed"
+                        Released="OnSOSReleased"/>
 
                 <Grid ColumnDefinitions="*,*" RowDefinitions="130,130,130" ColumnSpacing="16" RowSpacing="16">
-
                     <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="18"/>
@@ -141,11 +143,8 @@
                             <Label Text="More" FontAttributes="Bold" TextColor="White" />
                         </VerticalStackLayout>
                     </Border>
-
                 </Grid>
-
                 <BoxView HeightRequest="20" Color="Transparent" />
-
             </VerticalStackLayout>
         </ScrollView>
     </Grid>
