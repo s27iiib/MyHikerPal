@@ -20,5 +20,19 @@
                 CornerRadius="25"
                 WidthRequest="50"
                 HeightRequest="50" />
+
+        <Button x:Name="RouteActionBtn"
+                Text="START NAVIGATION"
+                IsVisible="False"
+                Clicked="OnRouteActionClicked"
+                VerticalOptions="End"
+                HorizontalOptions="Center"
+                Margin="0,0,0,30"
+                BackgroundColor="#FFD700"
+                TextColor="Black"
+                FontAttributes="Bold"
+                CornerRadius="30"
+                HeightRequest="60"
+                WidthRequest="220" />
     </Grid>
 </ContentPage>

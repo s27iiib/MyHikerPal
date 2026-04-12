@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="assessment2526.Views.RoutesListPage"
+             Title="Select Trail"
+             BackgroundColor="#0F0F13">
+
+    <Grid RowDefinitions="Auto, *" Padding="20">
+        <Label Text="Shared Hiking Trails" 
+               FontSize="26" 
+               FontAttributes="Bold" 
+               TextColor="White" 
+               Margin="0,0,0,20"/>
+
+        <CollectionView Grid.Row="1" 
+                        x:Name="RoutesCollection" 
+                        SelectionMode="Single" 
+                        SelectionChanged="OnRouteSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="#1E1E26" Padding="20" Margin="0,10" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Name}" FontSize="20" FontAttributes="Bold" TextColor="#FFD700" />
+                            <Label Text="{Binding Description}" FontSize="14" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -99,6 +99,9 @@
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="18"/>
                         </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRoutesClicked" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
                             <Label Text="🛣️" FontSize="26" HorizontalOptions="Center"/>
                             <Label Text="Routes" FontAttributes="Bold" TextColor="White" />
