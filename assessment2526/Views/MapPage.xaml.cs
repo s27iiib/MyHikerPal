@@ -30,12 +30,6 @@ public partial class MapPage : ContentPage
                 RouteActionBtn.BackgroundColor = Colors.Red;
                 RouteActionBtn.TextColor = Colors.White;
             }
-            else
-            {
-                RouteActionBtn.Text = "START NAVIGATION";
-                RouteActionBtn.BackgroundColor = Color.FromArgb("#FFD700"); 
-                RouteActionBtn.TextColor = Colors.Black;
-            }
 
             DrawDottedRoute();
         }
@@ -48,16 +42,18 @@ public partial class MapPage : ContentPage
         TrailMap.MapElements.Clear();
         foreach (var pos in _selectedRoute.Coordinates)
         {
+
             var dot = new Circle
             {
                 Center = pos,
-                Radius = new Distance(5),
-                FillColor = Color.FromArgb("#AAFFD700"), 
+                Radius = new Distance(8),
+                FillColor = Color.FromArgb("#AAFF0000"), 
                 StrokeColor = Colors.White,
-                StrokeWidth = 1
+                StrokeWidth = 2
             };
             TrailMap.MapElements.Add(dot);
         }
+
 
         if (_selectedRoute.Coordinates.Count > 0)
         {
@@ -71,6 +67,13 @@ public partial class MapPage : ContentPage
         if (!_stepService.IsTrailActive)
         {
             await StartGlobalTrail();
+
+            if (_selectedRoute?.Coordinates != null && _selectedRoute.Coordinates.Count > 0)
+            {
+                var startPos = _selectedRoute.Coordinates[0];
+                TrailMap.MoveToRegion(MapSpan.FromCenterAndRadius(startPos, Distance.FromMiles(0.2)));
+            }
+
             RouteActionBtn.Text = "FINISH HIKE";
             RouteActionBtn.BackgroundColor = Colors.Red;
             RouteActionBtn.TextColor = Colors.White;
@@ -78,10 +81,6 @@ public partial class MapPage : ContentPage
         else
         {
             await StopGlobalTrail();
-
-            RouteActionBtn.Text = "START NAVIGATION";
-            RouteActionBtn.BackgroundColor = Color.FromArgb("#FFD700");
-            RouteActionBtn.TextColor = Colors.Black;
         }
     }
 
@@ -124,7 +123,7 @@ public partial class MapPage : ContentPage
         try
         {
             await _dbService.SaveTrailAsync(hikeToSave);
-            await DisplayAlert("Hike Saved", "Navigation finished and synced!", "OK");
+            await DisplayAlert("Hike Saved", "Navigation finished!", "OK");
         }
         catch (Exception ex)
         {
