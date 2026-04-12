@@ -1,7 +1,7 @@
 using Microsoft.Maui.Maps;
 using Microsoft.Maui.Controls.Maps;
 using assessment2526.Models;
-using assessment2526.Services; 
+using assessment2526.Services;
 
 namespace assessment2526.Views;
 
@@ -23,12 +23,28 @@ public partial class MapPage : ContentPage
         if (_selectedRoute != null)
         {
             RouteActionBtn.IsVisible = true;
+
+            if (_stepService.IsTrailActive)
+            {
+                RouteActionBtn.Text = "FINISH HIKE";
+                RouteActionBtn.BackgroundColor = Colors.Red;
+                RouteActionBtn.TextColor = Colors.White;
+            }
+            else
+            {
+                RouteActionBtn.Text = "START NAVIGATION";
+                RouteActionBtn.BackgroundColor = Color.FromArgb("#FFD700"); 
+                RouteActionBtn.TextColor = Colors.Black;
+            }
+
             DrawDottedRoute();
         }
     }
 
     private void DrawDottedRoute()
     {
+        if (_selectedRoute?.Coordinates == null) return;
+
         TrailMap.MapElements.Clear();
         foreach (var pos in _selectedRoute.Coordinates)
         {
@@ -36,7 +52,7 @@ public partial class MapPage : ContentPage
             {
                 Center = pos,
                 Radius = new Distance(5),
-                FillColor = Color.FromArgb("#AAFFD700"),
+                FillColor = Color.FromArgb("#AAFFD700"), 
                 StrokeColor = Colors.White,
                 StrokeWidth = 1
             };
@@ -45,7 +61,8 @@ public partial class MapPage : ContentPage
 
         if (_selectedRoute.Coordinates.Count > 0)
         {
-            TrailMap.MoveToRegion(MapSpan.FromCenterAndRadius(_selectedRoute.Coordinates[0], Distance.FromMiles(0.5)));
+            var startPos = _selectedRoute.Coordinates[0];
+            TrailMap.MoveToRegion(MapSpan.FromCenterAndRadius(startPos, Distance.FromMiles(0.5)));
         }
     }
 
@@ -58,9 +75,13 @@ public partial class MapPage : ContentPage
             RouteActionBtn.BackgroundColor = Colors.Red;
             RouteActionBtn.TextColor = Colors.White;
         }
-        else 
+        else
         {
             await StopGlobalTrail();
+
+            RouteActionBtn.Text = "START NAVIGATION";
+            RouteActionBtn.BackgroundColor = Color.FromArgb("#FFD700");
+            RouteActionBtn.TextColor = Colors.Black;
         }
     }
 
