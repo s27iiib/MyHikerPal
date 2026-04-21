@@ -6,148 +6,207 @@
 
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#0F0F13" Offset="0.1" />
-            <GradientStop Color="#1E1E26" Offset="1.0" />
+            <GradientStop Color="#050505" Offset="0.0" />
+            <GradientStop Color="#0F0F12" Offset="0.6" />
+            <GradientStop Color="#14141F" Offset="1.0" />
         </LinearGradientBrush>
     </ContentPage.Background>
 
-    <Grid RowDefinitions="Auto,*" Padding="20">
+    <Grid RowDefinitions="Auto,*" Padding="24,20">
 
-        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,10,0,10">
-            <VerticalStackLayout Grid.Column="0" Spacing="2">
-                <Label x:Name="WelcomeLabel" Text="Welcome, Hiker!" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource RefAccent}" />
-                <Label Text="Your Stats" FontSize="28" FontAttributes="Bold" TextColor="White" />
+        <!-- HEADER SECTION -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,15">
+            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                <Label x:Name="WelcomeLabel" 
+                       Text="WELCOME, HIKER" 
+                       FontSize="11" 
+                       CharacterSpacing="2" 
+                       FontAttributes="Bold" 
+                       TextColor="{StaticResource RefAccent}" 
+                       Opacity="0.7"/>
+                <Label Text="Your Journey" 
+                       FontSize="30" 
+                       FontAttributes="Bold" 
+                       TextColor="White" />
             </VerticalStackLayout>
 
-            <Border Grid.Column="1" HeightRequest="50" WidthRequest="50" BackgroundColor="#25FFFFFF" StrokeThickness="0">
+            <Border Grid.Column="1" 
+                    HeightRequest="50" 
+                    WidthRequest="50" 
+                    BackgroundColor="#10FFFFFF" 
+                    Stroke="#30FFFFFF" 
+                    StrokeThickness="1">
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="15"/>
+                    <RoundRectangle CornerRadius="25"/>
                 </Border.StrokeShape>
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnProfileClicked" />
                 </Border.GestureRecognizers>
-                <Label Text="👤" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Text="👤" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>
         </Grid>
 
         <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout Spacing="25">
+            <VerticalStackLayout Spacing="20">
 
-                <Border BackgroundColor="{StaticResource RefCard}" Padding="20" StrokeThickness="0">
+                <Border BackgroundColor="#0DFFFFFF" Padding="25,35" Stroke="#1AFFFFFF" StrokeThickness="1">
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="24"/>
+                        <RoundRectangle CornerRadius="35"/>
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="10">
-                        <Label Text="🏃 Total Steps Today" FontSize="14" TextColor="#B0FFFFFF" />
-                        <Label x:Name="TotalStepsLabel" Text="0" FontSize="42" FontAttributes="Bold" TextColor="White" />
-                        <ProgressBar x:Name="StepProgressBar" Progress="0" ProgressColor="{StaticResource RefAccent}" ScaleY="2" Margin="0,5,0,0"/>
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="2">
+                        <Label Text="DAILY STEP PROGRESS" FontSize="10" CharacterSpacing="2" TextColor="#60FFFFFF" HorizontalOptions="Center" FontAttributes="Bold"/>
+                        <Label x:Name="TotalStepsLabel" Text="0" FontSize="68" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+
+                        <Grid Margin="0,15,0,0" WidthRequest="240" HeightRequest="12">
+                            <BoxView BackgroundColor="#15FFFFFF" CornerRadius="6" HorizontalOptions="Fill"/>
+                            <Border x:Name="CustomStepBar"
+                                    BackgroundColor="{StaticResource RefAccent}"
+                                    HorizontalOptions="Start"
+                                    WidthRequest="1" 
+                                    StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6"/>
+                                </Border.StrokeShape>
+                                <Border.Shadow>
+                                    <Shadow Brush="{StaticResource RefAccent}" Offset="0,0" Radius="15" Opacity="0.4"/>
+                                </Border.Shadow>
+                            </Border>
+                        </Grid>
+
+                        <ProgressBar x:Name="StepProgressBar" IsVisible="False" />
+                        <Label Text="PUSH FOR THE PEAK" FontSize="10" TextColor="{StaticResource RefAccent}" HorizontalOptions="Center" Margin="0,15,0,0" CharacterSpacing="2" FontAttributes="Bold"/>
                     </VerticalStackLayout>
                 </Border>
 
-                <Border BackgroundColor="#15FFFFFF" Padding="25,20" StrokeThickness="0">
+                <Border BackgroundColor="#1AFFFFFF" Stroke="#25FFFFFF" StrokeThickness="1" Padding="15">
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="20"/>
+                        <RoundRectangle CornerRadius="25"/>
                     </Border.StrokeShape>
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnTrailStatsClicked" />
                     </Border.GestureRecognizers>
-
-                    <Grid ColumnDefinitions="*,*,*">
-                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
-                            <Label x:Name="HomeDistanceLabel" Text="---" FontSize="22" FontAttributes="Bold" TextColor="White"/>
-                            <Label Text="Km" FontSize="12" TextColor="#B0FFFFFF"/>
+                    <Grid ColumnDefinitions="*, Auto, *">
+                        <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                            <Label x:Name="HomeDistanceLabel" Text="---" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="DISTANCE (KM)" FontSize="9" TextColor="#60FFFFFF" HorizontalOptions="Center" FontAttributes="Bold"/>
                         </VerticalStackLayout>
 
-                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
-                            <Label x:Name="HomeTimeLabel" Text="START" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource RefAccent}"/>
-                            <Label x:Name="HomeStatusLabel" Text="      TRAIL" FontSize="12" TextColor="#B0FFFFFF"/>
-                        </VerticalStackLayout>
+                        <Border Grid.Column="1" HeightRequest="55" WidthRequest="110" BackgroundColor="{StaticResource RefAccent}" StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="18"/>
+                            </Border.StrokeShape>
+                            <Label x:Name="HomeTimeLabel" 
+                                   Text="START" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="Black" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center" />
+                        </Border>
 
-                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
-                            <Label x:Name="HomeTrailStepsLabel" Text="---" FontSize="22" FontAttributes="Bold" TextColor="White"/>
-                            <Label Text="Steps" FontSize="12" TextColor="#B0FFFFFF"/>
+                        <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                            <Label x:Name="HomeTrailStepsLabel" Text="---" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="TRAIL STEPS" FontSize="9" TextColor="#60FFFFFF" HorizontalOptions="Center" FontAttributes="Bold"/>
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
+                <Label x:Name="HomeStatusLabel" IsVisible="False" Text="TRAIL" />
 
+                <!-- . EMERGENCY SOS -->
                 <Button x:Name="SOSBtn"
                         Text="🚨 EMERGENCY SOS" 
-                        BackgroundColor="#FF4444" 
+                        BackgroundColor="#E63946" 
                         TextColor="White" 
+                        FontSize="14"
                         FontAttributes="Bold" 
-                        CornerRadius="15" 
+                        CornerRadius="20" 
                         HeightRequest="60" 
-                        Margin="0,10,0,0"
                         Pressed="OnSOSPressed"
-                        Released="OnSOSReleased"/>
+                        Released="OnSOSReleased">
+                    <Button.Shadow>
+                        <Shadow Brush="#FF4444" Offset="0,4" Radius="12" Opacity="0.3"/>
+                    </Button.Shadow>
+                </Button>
 
-                <Grid ColumnDefinitions="*,*" RowDefinitions="130,130,130" ColumnSpacing="16" RowSpacing="16">
-                    <Border Grid.Row="0" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
+                <!-- QUICK TOOLS ROW (WATER / COMPASS / MORE) -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12" HeightRequest="90">
+                    <Border Grid.Column="0" BackgroundColor="#10FFFFFF" Stroke="#20FFFFFF" StrokeThickness="1">
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18"/>
-                        </Border.StrokeShape>
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnHistoryClicked" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
-                            <Label Text="📜" FontSize="26" HorizontalOptions="Center"/>
-                            <Label Text="History" FontAttributes="Bold" TextColor="White" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                    <Border Grid.Row="0" Grid.Column="1" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18"/>
-                        </Border.StrokeShape>
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnRoutesClicked" />
-                        </Border.GestureRecognizers>
-                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
-                            <Label Text="🛣️" FontSize="26" HorizontalOptions="Center"/>
-                            <Label Text="Routes" FontAttributes="Bold" TextColor="White" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                    <Border Grid.Row="1" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18"/>
+                            <RoundRectangle CornerRadius="20"/>
                         </Border.StrokeShape>
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnWaterClicked" />
                         </Border.GestureRecognizers>
-                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
-                            <Label Text="💧" FontSize="26" HorizontalOptions="Center"/>
-                            <Label x:Name="HomeWaterLabel" Text="0 Glasses" FontAttributes="Bold" TextColor="White" />
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label x:Name="HomeWaterLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="WATER" FontSize="9" FontAttributes="Bold" TextColor="#50FFFFFF" HorizontalOptions="Center"/>
                         </VerticalStackLayout>
                     </Border>
 
-                    <Border Grid.Row="1" Grid.Column="1" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
+                    <Border Grid.Column="1" BackgroundColor="#10FFFFFF" Stroke="#20FFFFFF" StrokeThickness="1">
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18"/>
+                            <RoundRectangle CornerRadius="20"/>
                         </Border.StrokeShape>
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnCompassClicked" />
                         </Border.GestureRecognizers>
-                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
-                            <Label Text="🧭" FontSize="26" HorizontalOptions="Center"/>
-                            <Label Text="Compass" FontAttributes="Bold" TextColor="White" />
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="NAV" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="COMPASS" FontSize="9" FontAttributes="Bold" TextColor="#50FFFFFF" HorizontalOptions="Center"/>
                         </VerticalStackLayout>
                     </Border>
 
-                    <Border Grid.Row="2" Grid.Column="0" BackgroundColor="{StaticResource RefCard}" StrokeThickness="0">
+                    <Border Grid.Column="2" BackgroundColor="#10FFFFFF" Stroke="#20FFFFFF" StrokeThickness="1">
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="18"/>
+                            <RoundRectangle CornerRadius="20"/>
                         </Border.StrokeShape>
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnMoreClicked" />
                         </Border.GestureRecognizers>
-                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
-                            <Label Text="⋯" FontSize="26" HorizontalOptions="Center" TextColor="{StaticResource RefAccent}"/>
-                            <Label Text="More" FontAttributes="Bold" TextColor="White" />
-                        </VerticalStackLayout>
+                        <Label Text="⋯" FontSize="32" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{StaticResource RefAccent}"/>
                     </Border>
                 </Grid>
-                <BoxView HeightRequest="20" Color="Transparent" />
+
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Available Tracks Card -->
+                    <Border BackgroundColor="#15FFFFFF" Stroke="#30FFFFFF" StrokeThickness="1.5" Padding="20,25">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRoutesClicked" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <BoxView Grid.Column="0" WidthRequest="4" HeightRequest="40" Color="{StaticResource RefAccent}" CornerRadius="2" Margin="0,0,15,0"/>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Available Tracks" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                                <Label Text="Explore curated paths and new terrain" FontSize="12" TextColor="#80FFFFFF"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="→" FontSize="20" TextColor="{StaticResource RefAccent}" VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- History Card -->
+                    <Border BackgroundColor="#08FFFFFF" Stroke="#15FFFFFF" StrokeThickness="1" Padding="20,25">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHistoryClicked" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <BoxView Grid.Column="0" WidthRequest="4" HeightRequest="40" Color="White" CornerRadius="2" Margin="0,0,15,0" Opacity="0.5"/>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Hike History" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+                                <Label Text="Review your past performance" FontSize="12" TextColor="#60FFFFFF"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="→" FontSize="20" TextColor="#40FFFFFF" VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+
             </VerticalStackLayout>
         </ScrollView>
     </Grid>
