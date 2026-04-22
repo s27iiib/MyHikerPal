@@ -13,8 +13,12 @@
                 <Button x:Name="FlashBtn" Text="⚡ OFF" Clicked="OnFlashClicked"
                         BackgroundColor="#222" TextColor="White" FontSize="11"
                         HeightRequest="36" WidthRequest="90" CornerRadius="18" />
-                <Ellipse x:Name="FlashIndicator" WidthRequest="8" HeightRequest="8"
-                         Fill="Lime" IsVisible="False" VerticalOptions="Center" />
+
+                <Label x:Name="AutoFlashLabel" Text="AUTO" TextColor="Orange" 
+                       FontSize="10" VerticalOptions="Center" IsVisible="False" FontAttributes="Bold"/>
+
+                <Ellipse x:Name="LowLightIndicator" WidthRequest="10" HeightRequest="10"
+                         Fill="Red" IsVisible="False" VerticalOptions="Center" />
             </HorizontalStackLayout>
 
             <Button Grid.Column="1" Text="⟳" FontSize="32" FontAttributes="Bold"
@@ -23,7 +27,14 @@
                     Padding="0,-4,0,0" VerticalOptions="Center"/>
         </Grid>
 
-        <toolkit:CameraView x:Name="HikerCam" Grid.Row="1" HorizontalOptions="Fill" VerticalOptions="Fill" />
+        <Grid Grid.Row="1">
+            <toolkit:CameraView x:Name="HikerCam" HorizontalOptions="Fill" VerticalOptions="Fill" />
+
+            <Label x:Name="BlurWarningLabel" Text="⚠️ HOLD STEADY - BLUR DETECTED" 
+                   TextColor="Yellow" BackgroundColor="#80000000" HorizontalOptions="Center" 
+                   VerticalOptions="Start" Margin="0,20" Padding="12" IsVisible="False" 
+                   FontSize="12" FontAttributes="Bold" />
+        </Grid>
 
         <Grid Grid.Row="2" BackgroundColor="Black" ColumnDefinitions="*, *, *" Padding="20,0,20,10">
 
@@ -55,8 +66,6 @@
                 <Label Text="CAPTURE" TextColor="#888" HorizontalOptions="Center" FontSize="10" 
                        CharacterSpacing="1" FontAttributes="Bold" />
             </VerticalStackLayout>
-
-            
         </Grid>
     </Grid>
 </ContentPage>
