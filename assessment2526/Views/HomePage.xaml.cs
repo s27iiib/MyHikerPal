@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 
 namespace assessment2526.Views;
 
+/* Coordinates the primary dashboard functionality, including step tracking, hydration, and emergency SOS services */
 [Microsoft.Maui.Controls.Xaml.XamlCompilation(Microsoft.Maui.Controls.Xaml.XamlCompilationOptions.Compile)]
 public partial class HomePage : ContentPage
 {
@@ -29,6 +30,7 @@ public partial class HomePage : ContentPage
 
         HomeWaterLabel.Text = $"{_waterService.GlassCount} Glasses";
 
+        /* Subscribes to service events to ensure the user interface reflects real time data updates */
         _stepService.TotalStepsChanged += OnTotalStepsChanged;
         _stepService.TrailDataUpdated += OnTrailDataUpdated;
         _waterService.WaterChanged += OnWaterChanged;
@@ -36,16 +38,18 @@ public partial class HomePage : ContentPage
 #if ANDROID
         try
         {
+            /* Initialises the native Android step sensor implementation for background tracking */
             var androidSensor = new assessment2526.Platforms.Android.StepSensorImplementation(_stepService);
             androidSensor.Start();
         }
-        catch { /* Sensor initialization failed */ }
+        catch { /* Sensor initialisation failed */ }
 #endif
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+        /* Unsubscribes from events and cancels active background tasks to free up resources */
         _stepService.TotalStepsChanged -= OnTotalStepsChanged;
         _stepService.TrailDataUpdated -= OnTrailDataUpdated;
         _waterService.WaterChanged -= OnWaterChanged;
@@ -53,11 +57,13 @@ public partial class HomePage : ContentPage
     }
 
     #region SOS Logic
+    /* Initiates the emergency sequence after a sustained button press for safety */
     private async void OnSOSPressed(object sender, EventArgs e)
     {
         _sosCts = new CancellationTokenSource();
         try
         {
+            /* Requires the user to hold the button for a 3 second duration to prevent accidental triggers */
             await SOSBtn.ScaleTo(0.95, 3000);
             if (!_sosCts.Token.IsCancellationRequested)
             {
@@ -67,12 +73,14 @@ public partial class HomePage : ContentPage
         catch (Exception) { }
     }
 
+    /* Cancels the emergency sequence if the user releases the button before the timer completes */
     private void OnSOSReleased(object sender, EventArgs e)
     {
         _sosCts?.Cancel();
         SOSBtn.ScaleTo(1.0, 100);
     }
 
+    /* Processes the transmission of location data and flash distress signals */
     private async Task TriggerSOSSequence()
     {
         var status = await Permissions.RequestAsync<Permissions.Sms>();
@@ -84,6 +92,7 @@ public partial class HomePage : ContentPage
 
         Vibration.Default.Vibrate(TimeSpan.FromSeconds(1));
 
+        /* gets the current GPS coordinates to include in the emergency message */
         var loc = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(5)));
         string mapsLink = loc != null ? $"https://www.google.com/maps?q={loc.Latitude},{loc.Longitude}" : "Location unavailable";
 
@@ -95,6 +104,7 @@ public partial class HomePage : ContentPage
         await Task.Delay(1000);
         SendSilentSms(msg2, phone);
 
+        /* starts a repeating Morse code flash pattern */
         _ = Task.Run(async () =>
         {
             while (_sosCts != null && !_sosCts.Token.IsCancellationRequested)
@@ -104,6 +114,7 @@ public partial class HomePage : ContentPage
         await DisplayAlert("SOS ACTIVATED", "Emergency messages have been sent.", "OK");
     }
 
+    /* Interfaces with platform specific APIs to send text messages without user intervention */
     private void SendSilentSms(string message, string phoneNumber)
     {
 #if ANDROID
@@ -112,6 +123,7 @@ public partial class HomePage : ContentPage
             var smsManager = Android.Telephony.SmsManager.Default;
             if (smsManager != null)
             {
+                /* Uses the direct SMS manager on Android to send the background alert */
                 smsManager.SendTextMessage(phoneNumber, null, message, null, null);
             }
             else
@@ -125,6 +137,7 @@ public partial class HomePage : ContentPage
 #endif
     }
 
+    /* Generates the universal SOS distress pattern (three short, three long, three short) */
     private async Task PlayMorseSOS()
     {
         int dot = 200; int dash = 600;
@@ -136,6 +149,7 @@ public partial class HomePage : ContentPage
         await Task.Delay(2000);
     }
 
+    /* Toggles the device flashlight for a specified duration */
     private async Task PulseFlash(int duration)
     {
         try
@@ -153,12 +167,14 @@ public partial class HomePage : ContentPage
     private void OnWaterChanged(object? sender, int count) =>
         MainThread.BeginInvokeOnMainThread(() => { HomeWaterLabel.Text = $"{count} Glasses"; });
 
+    /* Updates the visual step counters and progress bars as the sensor records movement */
     private void OnTotalStepsChanged(object? sender, int steps)
     {
         MainThread.BeginInvokeOnMainThread(() =>
         {
             if (TotalStepsLabel != null) TotalStepsLabel.Text = steps.ToString("N0");
 
+            /* Calculates the percentage of the daily goal reached for visual representation */
             double progress = Math.Min(1.0, (double)steps / 10000);
 
             if (StepProgressBar != null) StepProgressBar.Progress = progress;
@@ -170,12 +186,14 @@ public partial class HomePage : ContentPage
 
     private void OnTrailDataUpdated(object? sender, EventArgs e) => RefreshDashboard();
 
+    /* Refreshes the display to show active trail statistics or default start states */
     private void RefreshDashboard()
     {
         MainThread.BeginInvokeOnMainThread(() =>
         {
             HomeTimeLabel.TextColor = Colors.Black;
 
+            /* Switches between current hike metrics and the placeholder view based on activity status */
             if (_stepService.IsTrailActive)
             {
                 HomeDistanceLabel.Text = _stepService.TrailDistance.ToString("F2");
@@ -193,6 +211,7 @@ public partial class HomePage : ContentPage
         });
     }
 
+    /* Personalises the dashboard with the authenticated user's name */
     private void LoadUserGreeting()
     {
         var user = _authService.Client?.User;
@@ -201,6 +220,7 @@ public partial class HomePage : ContentPage
     }
     #endregion
 
+    /* Handles navigation events to various components */
     private async void OnRoutesClicked(object sender, EventArgs e) =>
         await Navigation.PushAsync(new RoutesListPage(_stepService, _authService));
 

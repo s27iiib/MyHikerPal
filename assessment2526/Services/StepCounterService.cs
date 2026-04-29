@@ -3,6 +3,7 @@ using Microsoft.Maui.Storage;
 
 namespace assessment2526.Services;
 
+/* Manages the calculation of daily steps and tracks live statistics for specific hiking trails */
 public class StepCounterService
 {
     private int _midnightOffset = -1;
@@ -28,6 +29,7 @@ public class StepCounterService
         _globalTimer.Interval = TimeSpan.FromSeconds(1);
         _globalTimer.Tick += (s, e) =>
         {
+            /* Refresh statistics every second if the user is currently on a trail */
             if (IsTrailActive)
             {
                 UpdateTrailLiveStats();
@@ -35,6 +37,7 @@ public class StepCounterService
         };
     }
 
+    /* Manually increments the step count, primarily used for testing or simulation purposes */
     public void AddManualStep()
     {
         TotalStepsToday++;
@@ -46,12 +49,14 @@ public class StepCounterService
         }
     }
 
+    /* Processes raw sensor data to determine the steps taken since the start of the current day */
     public void UpdateRawSteps(int totalStepsSinceReboot)
     {
         DateTime today = DateTime.Today;
         string lastSavedDateString = Preferences.Default.Get("LastStepDate", today.ToString("yyyy-MM-dd"));
         DateTime lastSavedDate = DateTime.Parse(lastSavedDateString);
 
+        /* Detects a new day or initial run to establish the baseline offset from the hardware sensor */
         if (today > lastSavedDate || _midnightOffset == -1)
         {
             _midnightOffset = totalStepsSinceReboot;
@@ -60,11 +65,14 @@ public class StepCounterService
         }
         else
         {
+            /* Retrieves the existing midnight baseline from local persistent storage */
             _midnightOffset = Preferences.Default.Get("StepsAtMidnight", totalStepsSinceReboot);
         }
 
+        /* Calculates the daily total by subtracting the initial midnight reading from the current total */
         TotalStepsToday = totalStepsSinceReboot - _midnightOffset;
 
+        /* Handles potential sensor resets or reboots that might result in negative values */
         if (TotalStepsToday < 0)
         {
             _midnightOffset = totalStepsSinceReboot;
@@ -75,11 +83,14 @@ public class StepCounterService
         TotalStepsChanged?.Invoke(this, TotalStepsToday);
     }
 
+    /* Calculates the steps, distance, and elapsed time specifically for the current hiking session */
     public void UpdateTrailLiveStats()
     {
         if (IsTrailActive)
         {
+            /* Subtracts the baseline recorded at the start of the trail from the current daily total */
             TrailSteps = TotalStepsToday - TrailStartStepBaseline;
+            /* Estimates distance in kilometres based on an average stride length conversion */
             TrailDistance = TrailSteps / 1312.0;
             TrailTime = TrailStopwatch.Elapsed.ToString(@"hh\:mm\:ss");
         }
@@ -87,6 +98,7 @@ public class StepCounterService
         TrailDataUpdated?.Invoke(this, EventArgs.Empty);
     }
 
+    /* Activates the tracking logic and establishes the starting baseline for a new hike */
     public void StartTrailLogic()
     {
         IsTrailActive = true;
@@ -95,6 +107,7 @@ public class StepCounterService
         _globalTimer.Start();
     }
 
+    /* Suspends the tracking logic and stops the session timers */
     public void StopTrailLogic()
     {
         IsTrailActive = false;
@@ -102,6 +115,7 @@ public class StepCounterService
         _globalTimer.Stop();
     }
 
+    /* Clears all session data to prepare for a new hiking attempt */
     public void ResetTrailStats()
     {
         StopTrailLogic();

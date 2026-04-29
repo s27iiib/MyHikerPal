@@ -3,9 +3,10 @@ using System.Collections.ObjectModel;
 
 namespace assessment2526.Views;
 
+/* Manages the display and navigation of captured hiking photographs */
 public partial class GalleryPage : ContentPage
 {
-    // Using ObservableCollection ensures the UI updates automatically when items are added/removed
+    /* Initialises a static collection to synchronise photos across different pages of the application */
     public static ObservableCollection<TrailPhoto> CapturedPhotos { get; set; } = new();
 
     public GalleryPage()
@@ -16,16 +17,17 @@ public partial class GalleryPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        // Refresh the source to ensure new captures show up
+        /* Assigns the photo collection to the user interface element for displaying */
         PhotosCollection.ItemsSource = CapturedPhotos;
     }
 
+    /* Processes selection events to navigate the user to a detailed view of a specific photograph */
     private async void OnPhotoTapped(object sender, EventArgs e)
     {
-        // Identify which image was tapped
         var image = sender as Image;
         var selectedPhoto = image?.BindingContext as TrailPhoto;
 
+        /* ensures the selected photo data is available for secure displaying during navigation */
         if (selectedPhoto != null)
         {
             var navigationParameter = new Dictionary<string, object>
@@ -37,6 +39,7 @@ public partial class GalleryPage : ContentPage
         }
     }
 
+    /*  returning to the previous screen in the navigation  */
     private async void OnBackClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");

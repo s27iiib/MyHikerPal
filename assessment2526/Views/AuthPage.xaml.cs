@@ -2,6 +2,7 @@ using assessment2526.Services;
 
 namespace assessment2526.Views;
 
+/* Manages user authentication and account access for the hiking application */
 public partial class AuthPage : ContentPage
 {
     private readonly AuthService _authService = new AuthService();
@@ -11,6 +12,7 @@ public partial class AuthPage : ContentPage
         InitializeComponent();
     }
 
+    /* Validates user credentials and handles the login transition to the home screen */
     private async void OnLoginClicked(object sender, EventArgs e)
     {
         try
@@ -34,7 +36,8 @@ public partial class AuthPage : ContentPage
 
             await DisplayAlert("Success", $"Welcome back, {displayName}!", "OK");
 
-           
+
+            /* Navigates to the main dashboard following successful authorisation */
             await Shell.Current.GoToAsync("//HomePage");
         }
         catch (Exception)
@@ -43,6 +46,7 @@ public partial class AuthPage : ContentPage
         }
     }
 
+    /* Facilitates navigation to the account registration page */
     private async void OnSignUpTapped(object sender, TappedEventArgs e)
     {
         // Navigates to the SignUpPage within the login flow

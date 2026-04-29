@@ -21,6 +21,7 @@ public partial class TrailSessionPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        /* Attaches a listener to update the display whenever trail statistics change */
         _stepService.TrailDataUpdated += OnTrailDataUpdated;
         RefreshUI();
     }
@@ -28,6 +29,7 @@ public partial class TrailSessionPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+        /* Removes the listener to prevent unnecessary background UI updates */
         _stepService.TrailDataUpdated -= OnTrailDataUpdated;
     }
 
@@ -36,6 +38,7 @@ public partial class TrailSessionPage : ContentPage
         MainThread.BeginInvokeOnMainThread(() => RefreshUI());
     }
 
+    /* Updates all visual labels and button states based on current activity status */
     private void RefreshUI()
     {
         TimerLabel.Text = _stepService.TrailTime;
@@ -44,6 +47,7 @@ public partial class TrailSessionPage : ContentPage
         StartLocationLabel.Text = _stepService.StartCoords;
         ElevationLabel.Text = _stepService.StartElevation;
 
+        /* Adjusts the primary action button style based on whether a hike is currently active */
         if (_stepService.IsTrailActive)
         {
             ActionButton.Text = "STOP & SAVE";
@@ -58,6 +62,7 @@ public partial class TrailSessionPage : ContentPage
         }
     }
 
+    /* Determines whether to initiate or conclude a trail session based on current state */
     private async void OnActionClicked(object sender, EventArgs e)
     {
         if (!_stepService.IsTrailActive)
@@ -66,12 +71,15 @@ public partial class TrailSessionPage : ContentPage
             await StopTrail();
     }
 
+    /* baseline metrics and captures initial GPS data to start recording a hike */
     private async Task StartTrail()
     {
+        /* Records the current step count to measure progress from this point forward */
         _stepService.TrailStartStepBaseline = _stepService.TotalStepsToday;
 
         try
         {
+            /* Requests precise geographic coordinates and altitude from the device sensors */
             var loc = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.High, TimeSpan.FromSeconds(5)));
             if (loc != null)
             {
@@ -88,12 +96,14 @@ public partial class TrailSessionPage : ContentPage
         RefreshUI();
     }
 
+    /* Stops the recording process and uploads the compiled session statistics to the database */
     private async Task StopTrail()
     {
         _stepService.StopTrailLogic();
 
         string currentUserId = _authService.Client?.User?.Uid ?? "Anonymous";
 
+        /* Creates a data model representing the completed hiking session */
         var hikeToSave = new TrailSession
         {
             UserId = currentUserId,
@@ -107,12 +117,14 @@ public partial class TrailSessionPage : ContentPage
 
         try
         {
+            /* Attempts to upload the trail data to the cloud storage service */
             await _dbService.SaveTrailAsync(hikeToSave);
             await DisplayAlert("Hike Saved", "Your progress is synced to the Google Cloud!", "OK");
         }
         catch (Exception ex)
         {
-           
+
+            /* (error is fixed this was for troubleshooting) */
             string innerMsg = ex.InnerException != null ? ex.InnerException.Message : "No inner exception";
             Debug.WriteLine($"FIREBASE ERROR: {ex.Message} | Inner: {innerMsg}");
 
