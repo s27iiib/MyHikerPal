@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 
 namespace assessment2526.Views;
 
-/* Coordinates the primary dashboard functionality, including step tracking, hydration, and emergency SOS services */
 [Microsoft.Maui.Controls.Xaml.XamlCompilation(Microsoft.Maui.Controls.Xaml.XamlCompilationOptions.Compile)]
 public partial class HomePage : ContentPage
 {
@@ -30,7 +29,7 @@ public partial class HomePage : ContentPage
 
         HomeWaterLabel.Text = $"{_waterService.GlassCount} Glasses";
 
-        /* Subscribes to service events to ensure the user interface reflects real time data updates */
+        /* service events to ensure the user interface reflects real time data updates */
         _stepService.TotalStepsChanged += OnTotalStepsChanged;
         _stepService.TrailDataUpdated += OnTrailDataUpdated;
         _waterService.WaterChanged += OnWaterChanged;
@@ -90,13 +89,15 @@ public partial class HomePage : ContentPage
             return;
         }
 
+        /* Retrieves the user's emergency contact number from storage with a fallback */
+        string phone = Microsoft.Maui.Storage.Preferences.Default.Get("EmergencyContact", "07123456789");
+
         Vibration.Default.Vibrate(TimeSpan.FromSeconds(1));
 
-        /* gets the current GPS coordinates to include in the emergency message */
+        /* Gets the current GPS coordinates to include in the emergency message */
         var loc = await Geolocation.Default.GetLocationAsync(new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(5)));
         string mapsLink = loc != null ? $"https://www.google.com/maps?q={loc.Latitude},{loc.Longitude}" : "Location unavailable";
 
-        string phone = "07123456789";
         string msg1 = $"EMERGENCY SOS: My location is {mapsLink}";
         string msg2 = "HELP!!!";
 
@@ -104,14 +105,14 @@ public partial class HomePage : ContentPage
         await Task.Delay(1000);
         SendSilentSms(msg2, phone);
 
-        /* starts a repeating Morse code flash pattern */
+        /* Starts a repeating Morse code flash pattern in background */
         _ = Task.Run(async () =>
         {
             while (_sosCts != null && !_sosCts.Token.IsCancellationRequested)
                 await PlayMorseSOS();
         });
 
-        await DisplayAlert("SOS ACTIVATED", "Emergency messages have been sent.", "OK");
+        await DisplayAlert("SOS ACTIVATED", $"Emergency messages sent to {phone}", "OK");
     }
 
     /* Interfaces with platform specific APIs to send text messages without user intervention */

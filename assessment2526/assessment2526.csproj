@@ -8,7 +8,7 @@
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<ApplicationTitle>assessment2526</ApplicationTitle>
+		<ApplicationTitle>MyHikerPal</ApplicationTitle>
 		<ApplicationId>com.companyname.assessment2526</ApplicationId>
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
@@ -34,10 +34,10 @@
 		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.116.1" />
 		<PackageReference Include="supabase-csharp" Version="0.16.2" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#121212" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#D0F0C0" />
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#121212" TintColor="#D0F0C0" BaseSize="128,128" />
 		<MauiImage Include="Resources\Images\*" />
+		
 		<MauiFont Include="Resources\Fonts\*" />
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>

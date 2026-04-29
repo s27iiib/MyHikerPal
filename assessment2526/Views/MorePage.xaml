@@ -30,6 +30,24 @@
                 <RoundRectangle CornerRadius="15"/>
             </Border.StrokeShape>
             <HorizontalStackLayout Spacing="20">
+                <Label Text="📞" FontSize="24" VerticalOptions="Center"/>
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="SOS Contact" TextColor="White" FontAttributes="Bold"/>
+                    <Entry x:Name="EmergencyContactEntry" Placeholder="Enter Phone Number" 
+                           TextColor="White" PlaceholderColor="Gray" Keyboard="Telephone"
+                           WidthRequest="180" FontSize="14"/>
+                    <Button Text="SAVE NUMBER" Clicked="OnSaveContactClicked" 
+                            BackgroundColor="#444" TextColor="White" 
+                            HeightRequest="30" WidthRequest="120" CornerRadius="10" Margin="0,5,0,0" FontSize="10"/>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="#1A1A1A" Padding="15" StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15"/>
+            </Border.StrokeShape>
+            <HorizontalStackLayout Spacing="20">
                 <Label Text="📳" FontSize="24" VerticalOptions="Center"/>
                 <VerticalStackLayout VerticalOptions="Center">
                     <Label Text="Haptic Feedback" TextColor="White" FontAttributes="Bold"/>
