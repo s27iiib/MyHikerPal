@@ -30,6 +30,13 @@ The fundamental purpose of MyHikerPal is to promote safety during hiking, It is 
 * Backend Firebase (Authentication and Real time Database)
 * **Hardware Integration:** Microsoft.Maui.Devices.Sensors
 
+## Sensors Used
+* **GPS**
+* **Magnetometer**
+* **Accelerometer**
+* **Camera**
+* **Flash**
+
 ## Potential Future Features
 * **Terrain Recognition: On device AI to recognize the type of trail and its difficulty level.
 * **Offline Maps: Ability to download map tiles of regions where there is no cellular coverage.
